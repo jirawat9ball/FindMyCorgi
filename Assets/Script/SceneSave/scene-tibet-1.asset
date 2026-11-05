@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   Zone: scene-tibet-1
   SceneName: scene-tibet-1
-  soundBG: {fileID: 8300000, guid: 85dde8e2eefd28443a32d2c130737199, type: 3}
+  soundBG: {fileID: 8300000, guid: 48085f39216a6c24886701a8ceeea7bc, type: 3}
   backScene: {fileID: 0}
   rewardSets:
   - KeyItemInThisScene: {fileID: 11400000, guid: 6e6595c93ca354b4392caca9f133b41c, type: 2}

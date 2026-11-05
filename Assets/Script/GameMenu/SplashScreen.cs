@@ -8,6 +8,10 @@ public class SplashScreen : MonoBehaviour
     public GameObject SplashUI;
     public VideoPlayer videoPlayer;
 
+    [Header("Cutscene Settings")]
+    [Tooltip("เปิดใช้งานระบบคัตซีน (ถ้าไม่ติ๊กจะไม่เปิด VDO และข้ามไป Main Menu ทันที)")]
+    public bool enableCutscene = true;
+
     private bool isVideoStarted = false;
     private bool isVideoPlaying = false;
 
@@ -19,7 +23,7 @@ public class SplashScreen : MonoBehaviour
         if (SplashUI != null) SplashUI.SetActive(true);
         if (videoPlayer != null) videoPlayer.gameObject.SetActive(false);
 
-        if (videoPlayer != null)
+        if (enableCutscene && videoPlayer != null)
         {
             videoPlayer.renderMode = UnityEngine.Video.VideoRenderMode.CameraNearPlane;
             videoPlayer.targetCamera = Camera.main;
@@ -46,7 +50,14 @@ public class SplashScreen : MonoBehaviour
             if (!isVideoStarted)
             {
                 isVideoStarted = true;
-                TransitionToVideo();
+                if (enableCutscene)
+                {
+                    TransitionToVideo();
+                }
+                else
+                {
+                    TransitionToMainMenu();
+                }
             }
             else if (isVideoPlaying)
             {
@@ -80,6 +91,12 @@ public class SplashScreen : MonoBehaviour
 
     private void TransitionToVideo()
     {
+        if (!enableCutscene)
+        {
+            TransitionToMainMenu();
+            return;
+        }
+
         LoadSceneManager.Instance.PlayLocalTransition(async () =>
         {
             if (videoPlayer != null)
@@ -188,6 +205,7 @@ public class SplashScreen : MonoBehaviour
 
         LoadSceneManager.Instance.PlayLocalTransition(() =>
         {
+            if (SplashUI != null) SplashUI.SetActive(false);
             if (videoPlayer != null)
             {
                 videoPlayer.Stop();

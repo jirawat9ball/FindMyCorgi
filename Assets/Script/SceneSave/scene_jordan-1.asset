@@ -14,6 +14,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   Zone: scene_jordan
   SceneName: scene_jordan-1
-  soundBG: {fileID: 8300000, guid: df16baf8381ce55408ac359f92eb9ee6, type: 3}
+  soundBG: {fileID: 8300000, guid: 48085f39216a6c24886701a8ceeea7bc, type: 3}
   backScene: {fileID: 0}
   rewardSets: []

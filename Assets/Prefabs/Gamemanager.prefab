@@ -1050,7 +1050,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 0, y: 307}
   m_SizeDelta: {x: 955, y: 956}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &1286491847275438187
@@ -1787,15 +1787,15 @@ RectTransform:
   m_GameObject: {fileID: 596890305321366860}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
+  m_LocalScale: {x: 1.3, y: 1.3, z: 1.3}
+  m_ConstrainProportionsScale: 1
   m_Children: []
   m_Father: {fileID: 1408743276853496376}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0}
   m_AnchorMax: {x: 0.5, y: 0}
-  m_AnchoredPosition: {x: 0, y: 546}
-  m_SizeDelta: {x: 526.7, y: 50}
+  m_AnchoredPosition: {x: 0, y: 843}
+  m_SizeDelta: {x: 800, y: 50}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &2496589862884810189
 CanvasRenderer:
@@ -1852,17 +1852,17 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 80
-  m_fontSizeBase: 80
+  m_fontSize: 120
+  m_fontSizeBase: 120
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
   m_fontSizeMax: 72
-  m_fontStyle: 0
+  m_fontStyle: 1
   m_HorizontalAlignment: 2
   m_VerticalAlignment: 256
   m_textAlignment: 65535
-  m_characterSpacing: 0
+  m_characterSpacing: -5
   m_characterHorizontalScale: 1
   m_wordSpacing: 0
   m_lineSpacing: 0
@@ -2064,14 +2064,14 @@ RectTransform:
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
+  m_ConstrainProportionsScale: 1
   m_Children: []
   m_Father: {fileID: 1408743276853496376}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0}
   m_AnchorMax: {x: 0.5, y: 0}
-  m_AnchoredPosition: {x: 0, y: 245}
-  m_SizeDelta: {x: 930.9, y: 50}
+  m_AnchoredPosition: {x: 0, y: 288}
+  m_SizeDelta: {x: 1486, y: 50}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &1340452347874055494
 CanvasRenderer:
@@ -2128,8 +2128,8 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 43
-  m_fontSizeBase: 43
+  m_fontSize: 72.3
+  m_fontSizeBase: 72.3
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
@@ -4510,14 +4510,14 @@ RectTransform:
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
+  m_ConstrainProportionsScale: 1
   m_Children: []
   m_Father: {fileID: 1408743276853496376}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0}
   m_AnchorMax: {x: 0.5, y: 0}
-  m_AnchoredPosition: {x: 0, y: 401}
-  m_SizeDelta: {x: 700, y: 50}
+  m_AnchoredPosition: {x: 0, y: 647}
+  m_SizeDelta: {x: 1200, y: 50}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &6841369787072967020
 CanvasRenderer:
@@ -4574,17 +4574,17 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 105.1
-  m_fontSizeBase: 105.1
+  m_fontSize: 250
+  m_fontSizeBase: 250
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
   m_fontSizeMax: 72
-  m_fontStyle: 0
+  m_fontStyle: 1
   m_HorizontalAlignment: 2
   m_VerticalAlignment: 256
   m_textAlignment: 65535
-  m_characterSpacing: 0
+  m_characterSpacing: -5
   m_characterHorizontalScale: 1
   m_wordSpacing: 0
   m_lineSpacing: 0
@@ -23270,7 +23270,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 0, y: 307}
   m_SizeDelta: {x: 612, y: 695}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &1249873622585007891
@@ -24563,7 +24563,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 0, y: 307}
   m_SizeDelta: {x: 1501, y: 1501}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &8931773434259648921
@@ -30417,7 +30417,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 0, y: 307}
   m_SizeDelta: {x: 1620, y: 1620}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &7264357800171691392
@@ -36760,8 +36760,8 @@ MonoBehaviour:
   OnClickRealDogSound: {fileID: 8300000, guid: 67e10326a553b8a4a83fc312be48fb61, type: 3}
   OnUseSnackSound: {fileID: 0}
   OnEmptySnackSound: {fileID: 0}
-  MainMenu: {fileID: 8300000, guid: f6330685fa7e42944be6e367f4b284d5, type: 3}
-  DefaultBGSound: {fileID: 8300000, guid: 795bf7a37ab188d4dbecbca8f484e6ee, type: 3}
+  MainMenu: {fileID: 8300000, guid: 795bf7a37ab188d4dbecbca8f484e6ee, type: 3}
+  DefaultBGSound: {fileID: 8300000, guid: 48085f39216a6c24886701a8ceeea7bc, type: 3}
 --- !u!114 &1465858071895508810
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -36908,7 +36908,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d1b858629eb95ba45a127d860aeb81f4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DemoEnd
-  followUrl: https://www.facebook.com/yourpage
+  facebookUrl: https://www.facebook.com/
+  instagramUrl: https://www.instagram.com/
+  discordUrl: https://discord.gg/
   wishlistUrl: https://store.steampowered.com/app/yourgame
   demoScenes:
   - scene_tibet-1
