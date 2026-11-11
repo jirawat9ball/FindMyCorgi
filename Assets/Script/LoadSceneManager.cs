@@ -99,10 +99,13 @@ public class LoadSceneManager : MonoBehaviour
         // 2. ถ้ามีฉากให้ Unload ก็ Unload ทิ้งไป
         if (!string.IsNullOrEmpty(CurrentScene))
         {
-            Scene sceneToUnload = SceneManager.GetSceneByName(CurrentScene);
+            string sceneNameToUnload = CurrentScene;
+            CurrentScene = null; // เคลียร์ทันทีเพื่อป้องกัน Race Condition กับ Coroutine อื่น
+
+            Scene sceneToUnload = SceneManager.GetSceneByName(sceneNameToUnload);
             if (sceneToUnload.IsValid() && sceneToUnload.isLoaded)
             {
-                AsyncOperation asyncLoad = SceneManager.UnloadSceneAsync(CurrentScene);
+                AsyncOperation asyncLoad = SceneManager.UnloadSceneAsync(sceneNameToUnload);
                 if (asyncLoad != null)
                 {
                     yield return StartCoroutine(LoadUI(asyncLoad));
@@ -110,9 +113,8 @@ public class LoadSceneManager : MonoBehaviour
             }
             else
             {
-                Debug.LogWarning($"Skipped unloading scene '{CurrentScene}' because it is not currently loaded.");
+                Debug.LogWarning($"Skipped unloading scene '{sceneNameToUnload}' because it is not currently loaded.");
             }
-            CurrentScene = null;
         }
         else
         {
@@ -153,12 +155,30 @@ public class LoadSceneManager : MonoBehaviour
         {
             if (!string.IsNullOrEmpty(CurrentScene))
             {
-                StartCoroutine(UnloadSequen());
+                string oldSceneName = CurrentScene;
+                CurrentScene = null;
+
+                Scene oldScene = SceneManager.GetSceneByName(oldSceneName);
+                if (oldScene.IsValid() && oldScene.isLoaded)
+                {
+                    Debug.Log("กำลัง Unload ฉากเก่าก่อนโหลดฉากใหม่: " + oldSceneName);
+                    AsyncOperation unloadOp = SceneManager.UnloadSceneAsync(oldSceneName);
+                    if (unloadOp != null)
+                    {
+                        yield return StartCoroutine(LoadUI(unloadOp));
+                    }
+                }
             }
             Debug.Log("กำลังโหลดฉากใหม่แบบ Additive: " + sceneName);
             asyncLoad = SceneManager.LoadSceneAsync(sceneName, LoadSceneMode.Additive);
             yield return StartCoroutine(LoadUI(asyncLoad));
             CurrentScene = sceneName;
+
+            Scene newlyLoaded = SceneManager.GetSceneByName(sceneName);
+            if (newlyLoaded.IsValid() && newlyLoaded.isLoaded)
+            {
+                SceneManager.SetActiveScene(newlyLoaded);
+            }
         }
         else
         {

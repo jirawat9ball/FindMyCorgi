@@ -290,6 +290,22 @@ public class Gamemanager : MonoBehaviour
     // ==========================================
     #region Item Engine
     public void UseHintItem() {
+        // 🌟 1. เช็คว่ามีฉากปัจจุบันและยังมีหมาที่ยังหาไม่เจอหรือไม่ (ถ้าหาครบแล้ว ไม่ให้ใช้เด็ดขาด)
+        if (currentZone != null && currentZone.currentScene != null)
+        {
+            if (!currentZone.currentScene.HasUnfoundDogs())
+            {
+                Debug.Log("🐕 ในฉากนี้หาหมาครบหมดแล้ว ไม่สามารถใช้ Snack ได้");
+                if (SoundManager.Instance != null) SoundManager.Instance.PlayOnEmptySnackSound();
+                return;
+            }
+        }
+        else
+        {
+            return;
+        }
+
+        // 🌟 2. เช็คจำนวนขนม
         if (Snack <= 0) {
             Debug.Log("not enough Hint Item");
             if (SoundManager.Instance != null) SoundManager.Instance.PlayOnEmptySnackSound();

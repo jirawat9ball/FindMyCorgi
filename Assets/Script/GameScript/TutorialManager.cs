@@ -12,7 +12,8 @@ public class TutorialManager : MonoBehaviour
     [Header("ตั้งค่า Effect (รูปภาพแอนิเมชัน)")]
     public Sprite[] tutorialEffectSprites;
     public float effectFrameDuration = 0.05f;
-    public float effectScaleMultiplier = 1.2f; // ขนาดของ Effect เทียบกับปุ่ม
+    [Range(0.5f, 4f)]
+    public float effectScaleMultiplier = 1.35f; // ขนาดของ Effect เทียบกับปุ่ม
 
     private static TutorialManager instance;
 
@@ -27,6 +28,10 @@ public class TutorialManager : MonoBehaviour
 
     private string currentSortingLayer = "Default";
     private Coroutine activeEffectCoroutine;
+    private RectTransform currentEffectRect;
+    private RectTransform currentTargetRect;
+
+    private static Sprite[] cachedSprites;
 
     private void Awake()
     {
@@ -34,6 +39,65 @@ public class TutorialManager : MonoBehaviour
         {
             instance = this;
         }
+
+        CheckAndLoadSprites();
+    }
+
+    private void Start()
+    {
+        CheckAndLoadSprites();
+    }
+
+    public void CheckAndLoadSprites()
+    {
+        if (tutorialEffectSprites != null && tutorialEffectSprites.Length > 0 && tutorialEffectSprites[0] != null)
+        {
+            cachedSprites = tutorialEffectSprites;
+        }
+        else if (cachedSprites != null && cachedSprites.Length > 0 && cachedSprites[0] != null)
+        {
+            tutorialEffectSprites = cachedSprites;
+        }
+        else
+        {
+            // Fallback load จาก Resources หากสร้าง component ขึ้นมาใหม่หลัง Reset Progress
+            Sprite[] loaded = new Sprite[4];
+            bool hasAny = false;
+            for (int i = 1; i <= 4; i++)
+            {
+                loaded[i - 1] = Resources.Load<Sprite>($"tutorial_effect/click effect_found_{i}");
+                if (loaded[i - 1] != null) hasAny = true;
+            }
+            if (hasAny)
+            {
+                tutorialEffectSprites = loaded;
+                cachedSprites = loaded;
+            }
+        }
+    }
+
+    private void LateUpdate()
+    {
+        // ช่วยให้อัปเดตขนาดของเอฟเฟกต์ได้แบบ Real-time ทันทีเมื่อผู้เล่นหรือ Dev ปรับค่า effectScaleMultiplier ใน Inspector
+        if (currentEffectRect != null && currentTargetRect != null)
+        {
+            UpdateEffectSize(currentEffectRect, currentTargetRect);
+        }
+    }
+
+    private void UpdateEffectSize(RectTransform effectRect, RectTransform targetRect)
+    {
+        if (effectRect == null || targetRect == null) return;
+        float baseSize = Mathf.Max(targetRect.rect.width, targetRect.rect.height);
+        float mult = Mathf.Max(0.1f, effectScaleMultiplier);
+        float effectDimension = baseSize * mult;
+        
+        if (Mathf.Abs(effectRect.sizeDelta.x - effectDimension) > 0.01f || Mathf.Abs(effectRect.sizeDelta.y - effectDimension) > 0.01f)
+        {
+            effectRect.sizeDelta = new Vector2(effectDimension, effectDimension);
+        }
+        effectRect.anchoredPosition = Vector2.zero;
+        effectRect.localScale = Vector3.one;
     }
 
     // ── รัน Tutorial อัตโนมัติเมื่อโหลด scene Tibet / Jordan ─────────
@@ -122,8 +186,19 @@ public class TutorialManager : MonoBehaviour
     // ── Tutorial Flow หลัก ───────────────────────────────────────────
     private IEnumerator TutorialFlow()
     {
+        // โหลด Sprites สำรองทันทีเพื่อความชัวร์ (กรณีเพิ่ง Reset Progress)
+        CheckAndLoadSprites();
+
         // รอให้ UI เริ่มต้นสักนิดก่อนหาปุ่ม
         yield return new WaitForSeconds(0.1f);
+
+        // ตรวจสอบให้แน่ใจว่าหน้าต่างหนังสือและ How to play ปิดสนิทอยู่ตอนเริ่มฉาก
+        if (Gamemanager.Instance != null && Gamemanager.Instance.uiIngame != null && Gamemanager.Instance.uiIngame.panelPopUpManager != null)
+        {
+            var popups = Gamemanager.Instance.uiIngame.panelPopUpManager;
+            if (popups.Inventory != null && popups.Inventory.gameObject.activeSelf) popups.Inventory.gameObject.SetActive(false);
+            if (popups.Howtoplay != null && popups.Howtoplay.gameObject.activeSelf) popups.Howtoplay.gameObject.SetActive(false);
+        }
 
         // หาปุ่ม Inventory และ HTP
         bagBtn = FindButtonByName("inventory");
@@ -147,15 +222,11 @@ public class TutorialManager : MonoBehaviour
             }
         }
 
-        // ข้ามถ้าทำ tutorial ไปแล้ว
+        // ข้ามถ้าทำ tutorial ไปแล้ว (ไม่ออกคำสั่งทำลาย Component เพื่อให้กด Reset แล้วเล่นใหม่ได้)
         if (Gamemanager.Instance != null && Gamemanager.Instance.currentSaveData != null)
         {
             if (Gamemanager.Instance.currentSaveData.hasCompletedTutorial)
             {
-                // ถ้าสคริปต์นี้ถูกแปะไว้ที่ Gamemanager ห้ามลบ gameObject ทิ้ง!
-                if (gameObject.name == "TutorialManager") Destroy(gameObject);
-                else Destroy(this);
-                
                 yield break;
             }
         }
@@ -185,14 +256,16 @@ public class TutorialManager : MonoBehaviour
         // ยกปุ่มกระเป๋าของจริงให้ทะลุจอดำขึ้นมา
         yield return StartCoroutine(ElevateUI(bagBtn));
 
-        // แสดง hand pointer ชี้ปุ่มกระเป๋าแบบไม่เฟด แต่มีอนิเมชันลอย
+        // แสดง hand pointer ชี้ปุ่มกระเป๋าตามทิศทางและจังหวะจิ้ม
         Vector2 invHandStartPos = Vector2.zero;
-        Coroutine invHandFloatCoroutine = null;
+        Vector3 invHandStartScale = Vector3.one;
+        Coroutine invHandPointCoroutine = null;
         if (invHand != null) 
         {
             invHand.SetActive(true);
             invHandStartPos = invHand.GetComponent<RectTransform>().anchoredPosition;
-            invHandFloatCoroutine = StartCoroutine(FloatAnimation(invHand, invHandStartPos));
+            invHandStartScale = invHand.transform.localScale;
+            invHandPointCoroutine = StartCoroutine(HandPointAnimation(invHand, invHandStartPos, bagBtn.transform.position));
         }
 
         // รอจนกว่า Inventory จะเปิดขึ้นมา
@@ -205,16 +278,19 @@ public class TutorialManager : MonoBehaviour
         // ซ่อน hand และคืนปุ่มกระเป๋ากลับไปเหมือนเดิม
         if (invHand != null) 
         {
-            if (invHandFloatCoroutine != null) StopCoroutine(invHandFloatCoroutine);
+            if (invHandPointCoroutine != null) StopCoroutine(invHandPointCoroutine);
             invHand.GetComponent<RectTransform>().anchoredPosition = invHandStartPos;
+            invHand.transform.localScale = invHandStartScale;
+            ScalePingPong spp = invHand.GetComponent<ScalePingPong>();
+            if (spp != null) spp.enabled = true;
             invHand.SetActive(false);
         }
         RestoreUI(bagBtn);
 
         // ================= STEP 2: กดปุ่ม How to play =================
 
-        // รอให้แอนิเมชันเปิดหน้าหนังสือเสร็จก่อน ค่อยหาปุ่ม HTP
-        yield return new WaitForSeconds(0.5f);
+        // รอให้แอนิเมชันเปิดหน้าหนังสือ (ScaleUpOnStart ใช้เวลา 0.7s) เล่นจบและนิ่งสนิทก่อน
+        yield return new WaitForSeconds(0.75f);
 
         htpBtn = FindButtonByName("how to") ?? FindButtonByName("htpbtn");
         if (htpBtn == null)
@@ -228,12 +304,14 @@ public class TutorialManager : MonoBehaviour
 
         // แสดง hand pointer ชี้ปุ่ม HTP แบบนุ่มนวล
         Vector2 htpHandStartPos = Vector2.zero;
-        Coroutine htpHandFloatCoroutine = null;
+        Vector3 htpHandStartScale = Vector3.one;
+        Coroutine htpHandPointCoroutine = null;
         if (htpHand != null) 
         {
             htpHandStartPos = htpHand.GetComponent<RectTransform>().anchoredPosition;
+            htpHandStartScale = htpHand.transform.localScale;
             yield return StartCoroutine(SmoothShowHand(htpHand));
-            htpHandFloatCoroutine = StartCoroutine(FloatAnimation(htpHand, htpHandStartPos));
+            htpHandPointCoroutine = StartCoroutine(HandPointAnimation(htpHand, htpHandStartPos, htpBtn.transform.position));
         }
 
         // รอจนกว่าหน้าต่าง How to play จะเปิดขึ้นมา
@@ -246,8 +324,11 @@ public class TutorialManager : MonoBehaviour
         // ซ่อน hand และคืนปุ่ม HTP กลับไปเหมือนเดิม
         if (htpHand != null) 
         {
-            if (htpHandFloatCoroutine != null) StopCoroutine(htpHandFloatCoroutine);
+            if (htpHandPointCoroutine != null) StopCoroutine(htpHandPointCoroutine);
             htpHand.GetComponent<RectTransform>().anchoredPosition = htpHandStartPos;
+            htpHand.transform.localScale = htpHandStartScale;
+            ScalePingPong spp = htpHand.GetComponent<ScalePingPong>();
+            if (spp != null) spp.enabled = true;
             StartCoroutine(SmoothHideHand(htpHand)); // ไม่ต้อง yield return
         }
         RestoreUI(htpBtn);
@@ -282,11 +363,13 @@ public class TutorialManager : MonoBehaviour
             Gamemanager.Instance.AutoSaveProgress();
         }
 
-        Destroy(darkOverlay);
-        
-        // ลบแค่สคริปต์ตัวเองทิ้ง ป้องกันการลบ Gamemanager โดยไม่ได้ตั้งใจ
-        if (gameObject.name == "TutorialManager") Destroy(gameObject);
-        else Destroy(this);
+        if (darkOverlay != null)
+        {
+            Destroy(darkOverlay);
+        }
+
+        // เก็บ Component บน Gamemanager ไว้ ห้าม Destroy เพื่อให้เมื่อ Reset Progress ใน Option แล้วกลับมาเล่นใหม่ได้ปกติ
+        yield break;
     }
 
     // ── ยกปุ่มให้ทะลุจอดำ (ย้าย Parent ชั่วคราว) ────────────────────
@@ -326,37 +409,34 @@ public class TutorialManager : MonoBehaviour
             }
         }
 
-        // 2. ย้าย Object มาเป็นลูกของ darkOverlay
+        // 2. จำตำแหน่ง World เดิม และย้าย Object มาเป็นลูกของ darkOverlay (รักษาสเกลและพิกัดบนจอให้อยู่ตำแหน่งเดิมเป๊ะ ไม่กระตุกหรือขยับ)
+        Vector3 worldPos = objectToElevate.transform.position;
         objectToElevate.transform.SetParent(darkOverlay.transform, true);
+        objectToElevate.transform.position = worldPos;
 
         // 3. วาดทับจอดำ
         objectToElevate.transform.SetAsLastSibling();
 
-        // 4. ปรับตำแหน่งให้ตรงกับบนจอดำ
-        if (target.name.ToLower().Contains("how to") || target.name.ToLower().Contains("htp"))
-        {
-            RectTransform rect = objectToElevate.GetComponent<RectTransform>();
-            if (rect != null)
-            {
-                Vector2 pos = rect.anchoredPosition;
-                pos.x = 50f;
-                pos.y = 4.7f;
-                rect.anchoredPosition = pos;
-            }
-        }
-
-        // 5. รอ 1 frame
+        // 4. รอ 1 frame
         yield return null;
 
-        // 6. Update originalPosition ของ hover
+        // 5. Update originalPosition ของ hover
         ButtonHoverEffect hover = target.GetComponent<ButtonHoverEffect>();
         if (hover != null)
         {
             hover.UpdateOriginalPosition();
         }
 
-        // 🌟 เอฟเฟกต์เด้งป๊อปอัพ (Ultrasmooth Pop)
-        StartCoroutine(PopScaleEffect(objectToElevate.transform, objectToElevate.transform.localScale));
+        // 🌟 เอฟเฟกต์เด้งป๊อปอัพ (Ultrasmooth Pop) - เล่นเฉพาะปุ่มกระเป๋าเท่านั้น (ปุ่ม HTP ให้อยู่นิ่งกับที่ ไม่เด้งขึ้นมา)
+        bool isHtp = target.name.ToLower().Contains("how to") || target.name.ToLower().Contains("htp");
+        if (!isHtp)
+        {
+            StartCoroutine(PopScaleEffect(objectToElevate.transform, objectToElevate.transform.localScale));
+        }
+        else
+        {
+            objectToElevate.transform.localScale = Vector3.one;
+        }
 
         // 🌟 เริ่มเล่น Effect (Frame-by-frame) วนซ้ำ
         // โดยจะหา Object ลูกที่ชื่อ "TutorialEffect" ที่คุณสร้างรอไว้ใน Editor
@@ -365,13 +445,14 @@ public class TutorialManager : MonoBehaviour
         {
             effectChild.gameObject.SetActive(true);
             
-            // 🌟 จัดตำแหน่งและขนาดให้ตรงกลางและใหญ่กว่าปุ่มนิดนึง (เผื่อลืมจัดใน Editor)
+            // 🌟 จัดตำแหน่งและขนาดให้สมส่วน (Square) ตามขนาดปุ่ม เพื่อป้องกันภาพเบลอ ยืด หรือบี้ออกข้าง
             RectTransform effectRect = effectChild.GetComponent<RectTransform>();
             RectTransform targetRect = objectToElevate.GetComponent<RectTransform>();
             if (effectRect != null && targetRect != null)
             {
-                effectRect.sizeDelta = targetRect.rect.size * effectScaleMultiplier;
-                effectRect.anchoredPosition = Vector2.zero;
+                currentEffectRect = effectRect;
+                currentTargetRect = targetRect;
+                UpdateEffectSize(effectRect, targetRect);
                 effectRect.SetAsLastSibling();
             }
 
@@ -381,6 +462,7 @@ public class TutorialManager : MonoBehaviour
                 effectImg = effectChild.gameObject.AddComponent<Image>();
                 effectImg.raycastTarget = false;
             }
+            effectImg.preserveAspect = true;
 
             if (activeEffectCoroutine != null) StopCoroutine(activeEffectCoroutine);
             activeEffectCoroutine = StartCoroutine(SpriteAnimationEffect(effectImg));
@@ -392,6 +474,8 @@ public class TutorialManager : MonoBehaviour
     // ── คืนปุ่มกลับ hierarchy เดิม ───────────────────────────────────
     private void RestoreUI(GameObject target)
     {
+        currentEffectRect = null;
+        currentTargetRect = null;
         if (target == null) return;
 
         // หา Parent หลักที่ถูกยกขึ้นมา (ถ้ามีการครอบ Mask)
@@ -475,18 +559,61 @@ public class TutorialManager : MonoBehaviour
         hand.SetActive(false);
     }
 
-    private IEnumerator FloatAnimation(GameObject obj, Vector2 startPos)
+    private IEnumerator HandPointAnimation(GameObject handObj, Vector2 startPos, Vector3 targetWorldPos)
     {
-        RectTransform rect = obj.GetComponent<RectTransform>();
+        RectTransform rect = handObj.GetComponent<RectTransform>();
         if (rect == null) yield break;
-        
-        float speed = 6f;
-        float amplitude = 12f;
-        
+
+        // คำนวณทิศทางการชี้จากตำแหน่งมือไปยังตำแหน่งของปุ่มเป้าหมาย
+        Vector2 handScreenPos = RectTransformUtility.WorldToScreenPoint(null, rect.position);
+        Vector2 targetScreenPos = RectTransformUtility.WorldToScreenPoint(null, targetWorldPos);
+        Vector2 pointDir = (targetScreenPos - handScreenPos).normalized;
+        if (pointDir == Vector2.zero) pointDir = new Vector2(-1f, -1f).normalized;
+
+        // ปิด ScalePingPong ชั่วคราวเพื่อป้องกันไม่ให้ความถี่การย่อขยายตีกับจังหวะการชี้
+        ScalePingPong spp = handObj.GetComponent<ScalePingPong>();
+        if (spp != null) spp.enabled = false;
+
+        float cycleDuration = 0.85f; // ความยาว 1 รอบจังหวะชี้ (ประมาณ 0.85 วินาที)
+        float tapDistance = 26f;     // ระยะการจิ้มชี้เข้าหาปุ่ม
+        Vector3 baseScale = handObj.transform.localScale;
+
         while (true)
         {
-            rect.anchoredPosition = startPos + new Vector2(0, Mathf.Sin(Time.time * speed) * amplitude);
-            yield return null;
+            float elapsed = 0f;
+            while (elapsed < cycleDuration)
+            {
+                elapsed += Time.deltaTime;
+                float t = Mathf.Clamp01(elapsed / cycleDuration);
+                float moveProgress = 0f;
+                float scaleBounce = 0f;
+
+                // แบ่งเป็น 3 จังหวะ:
+                // 1) 0% - 25%: พุ่งจิ้มเข้าหาปุ่มเป้าหมายอย่างฉับไว (Ease-out Poke)
+                // 2) 25% - 50%: เด้งสปริงตัวกลับมาที่เดิม (Ease-in-out Recoil)
+                // 3) 50% - 100%: ลอยพักจังหวะรอการจิ้มรอบใหม่ (Rest / Pause)
+                if (t < 0.25f)
+                {
+                    float subT = t / 0.25f;
+                    moveProgress = Mathf.Sin(subT * Mathf.PI * 0.5f);
+                    scaleBounce = Mathf.Sin(subT * Mathf.PI * 0.5f) * 0.08f;
+                }
+                else if (t < 0.50f)
+                {
+                    float subT = (t - 0.25f) / 0.25f;
+                    moveProgress = 1f - Mathf.SmoothStep(0f, 1f, subT);
+                    scaleBounce = (1f - subT) * 0.08f;
+                }
+                else
+                {
+                    moveProgress = 0f;
+                    scaleBounce = 0f;
+                }
+
+                rect.anchoredPosition = startPos + pointDir * (moveProgress * tapDistance);
+                handObj.transform.localScale = baseScale + new Vector3(scaleBounce, scaleBounce, 0f);
+                yield return null;
+            }
         }
     }
 

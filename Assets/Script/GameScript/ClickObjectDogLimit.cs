@@ -13,6 +13,10 @@ public class ClickObjectDogLimit : ClickObject
     [Tooltip("ใส่ GameObject รูปภาพพื้นหลัง (BG) ของตัวเลขเพื่อเปิด/ปิดพร้อมกัน")]
     public GameObject dogLimitBG;
 
+    [Header("Sorting Settings")]
+    [Tooltip("Sorting Order ขั้นต่ำของ DogLimit BG และ Text เพื่อไม่ให้ถูกฟิล์มสีของฉาก (Scene Gradient Film ที่มี SortingOrder = 4) ย้อมทับ")]
+    public int minSortingOrder = 199;
+
     private void Update()
     {
         UpdateDogLimitUI();
@@ -22,32 +26,44 @@ public class ClickObjectDogLimit : ClickObject
     {
         base.Start();
 
-        // 🌟 ตั้งค่า Sorting Layer ของ 3D TextMeshPro ให้แสดงผลทับเหนือสไปรท์ของตัวที่กั้นเกต
-        if (dogLimitTxt != null)
-        {
-            MeshRenderer meshRenderer = dogLimitTxt.GetComponent<MeshRenderer>();
-            if (meshRenderer != null)
-            {
-                if (spriteRenderer != null)
-                {
-                    meshRenderer.sortingLayerID = spriteRenderer.sortingLayerID;
-                    meshRenderer.sortingOrder = spriteRenderer.sortingOrder + 2; // ทับด้านหน้า 2 ระดับ
-                }
-                else
-                {
-                    meshRenderer.sortingOrder = 999;
-                }
-            }
-        }
-
-        // 🌟 ตั้งค่า Sorting Layer ของ BG ให้อยู่ระหว่างกลาง (หลังตัวเลข แต่อยู่หน้าตัวกั้น)
+        // 🌟 ตั้งค่า Sorting Layer และ Sorting Order ให้ DogLimit BG และ Text
+        // ให้อยู่ด้านหน้าของสิ่งกีดขวาง และอยู่เหนือแผ่นฟิล์ม Scene Gradient Film (ซึ่งอยู่ที่ sortingOrder = 4)
+        // เพื่อป้องกันไม่ให้ฟิล์มสี Multiply ของฉากมาย้อมสีขอบสีขาวให้กลายเป็นสีหม่น
+        int bgOrder = minSortingOrder;
         if (dogLimitBG != null)
         {
             SpriteRenderer bgRenderer = dogLimitBG.GetComponent<SpriteRenderer>();
-            if (bgRenderer != null && spriteRenderer != null)
+            if (bgRenderer != null)
             {
-                bgRenderer.sortingLayerID = spriteRenderer.sortingLayerID;
-                bgRenderer.sortingOrder = spriteRenderer.sortingOrder + 1; // ทับด้านหน้า 1 ระดับ
+                if (spriteRenderer != null)
+                {
+                    bgRenderer.sortingLayerID = spriteRenderer.sortingLayerID;
+                }
+                if (bgRenderer.sortingOrder < minSortingOrder)
+                {
+                    bgRenderer.sortingOrder = minSortingOrder;
+                }
+                bgOrder = bgRenderer.sortingOrder;
+            }
+        }
+
+        if (dogLimitTxt != null)
+        {
+            MeshRenderer meshRenderer = dogLimitTxt.GetComponent<MeshRenderer>();
+            UnityEngine.Rendering.SortingGroup sortingGroup = dogLimitTxt.GetComponent<UnityEngine.Rendering.SortingGroup>();
+
+            int textOrder = Mathf.Max(bgOrder + 1, minSortingOrder + 1);
+
+            if (sortingGroup != null)
+            {
+                if (spriteRenderer != null) sortingGroup.sortingLayerID = spriteRenderer.sortingLayerID;
+                if (sortingGroup.sortingOrder <= bgOrder) sortingGroup.sortingOrder = textOrder;
+            }
+
+            if (meshRenderer != null)
+            {
+                if (spriteRenderer != null) meshRenderer.sortingLayerID = spriteRenderer.sortingLayerID;
+                if (meshRenderer.sortingOrder <= bgOrder) meshRenderer.sortingOrder = textOrder;
             }
         }
     }

@@ -20,6 +20,45 @@ public class DialogueUIManager : MonoBehaviour
     string dialogText;
     bool ShowDialogIsDone;
     private Coroutine currentCoroutine;
+
+    private void Start()
+    {
+        EnsureBackgroundCoverage();
+    }
+
+    private void EnsureBackgroundCoverage()
+    {
+        // 🌟 ป้องกันกรณี Transform แม่ (Main game) มีการขยับแกน X คลาดเคลื่อน
+        if (parent != null && parent.transform.parent != null)
+        {
+            Transform p = parent.transform.parent;
+            if (p.name == "Main game")
+            {
+                Vector3 pos = p.localPosition;
+                if (Mathf.Abs(pos.x) > 0.001f)
+                {
+                    p.localPosition = new Vector3(0f, pos.y, pos.z);
+                }
+            }
+        }
+
+        // 🌟 รองรับจอแบบ Ultrawide (21:9 หรือกว้างกว่า 16:9) ให้ BG ขยายครอบคลุมความกว้างหน้าจอเสมอ
+        if (BG != null)
+        {
+            Canvas canvas = GetComponentInParent<Canvas>();
+            if (canvas == null) canvas = FindObjectOfType<Canvas>();
+            if (canvas != null)
+            {
+                RectTransform canvasRect = canvas.GetComponent<RectTransform>();
+                if (canvasRect != null && canvasRect.rect.width > 3840f)
+                {
+                    float width = canvasRect.rect.width + 100f;
+                    BG.rectTransform.sizeDelta = new Vector2(width, BG.rectTransform.sizeDelta.y);
+                }
+            }
+        }
+    }
+
     private void Update()
     {
         if (parent.activeSelf && Input.GetMouseButtonDown(0) && ShowDialogIsDone) {
@@ -28,6 +67,7 @@ public class DialogueUIManager : MonoBehaviour
     }
     public void OnShowDialog(string dialogKey)
     {
+        EnsureBackgroundCoverage();
         if (parent.activeSelf) {
             OnCloseDialog();
             return;

@@ -1,5 +1,6 @@
 using UnityEngine;
 using System.Collections;
+using System.Collections.Generic;
 
 // 🌟 สร้าง Enum สำหรับระบุสถานะของหมา
 public enum DogState
@@ -30,6 +31,27 @@ public class Dog : Interaction
     public Sprite spriteNotFound;
     public Sprite spriteFound;
 
+    [Header("Click Animation Settings (อนิเมชันตอนคลิก)")]
+    [Tooltip("เปิด/ปิด อนิเมชันขยายเด้งดึ๋งเวลาคลิก (false = สลับภาพทันที ไม่มีอนิเมชันขยาย)")]
+    public bool enablePopAnimation = false;
+
+    [Header("Highlight Color Settings (การตั้งค่าสีไฮไลท์)")]
+    [Tooltip("สีไฮไลท์เฉพาะของหมาตัวนี้ (ถ้าเว้นเป็น Alpha 0 จะใช้สี FoundDogColor / FoundSpecialDogColor จาก SceneHandle ของแต่ละฉาก)")]
+    public Color customFoundColor = Color.clear;
+
+    [Header("Hint Effect Settings (เอฟเฟกต์คำใบ้ตอนใช้ Snack)")]
+    [Tooltip("Sprite เฟรมเอฟเฟกต์ 8 รูป (ถ้าว่างจะโหลดจาก Resources/snack_effect อัตโนมัติ)")]
+    public Sprite[] hintEffectSprites;
+
+    [Tooltip("ความเร็วในการเล่นอนิเมชันเอฟเฟกต์ (Frame ต่อวินาที)")]
+    public float hintAnimationFPS = 10f;
+
+    [Tooltip("ปรับขนาดของเอฟเฟกต์")]
+    public float hintEffectScale = 1.0f;
+
+    [Tooltip("ยังเปลี่ยนสีหมาเป็นสีฟ้าอยู่หรือไม่ (false = สีหมาปกติ + มีเอฟเฟกต์ 8 เฟรมวนลูป)")]
+    public bool tintDogOnHint = false;
+
     [Header("Obstacle Settings (สิ่งกีดขวาง)")]
     public Obstacle blockingObstacle;
 
@@ -37,10 +59,36 @@ public class Dog : Interaction
     private Collider2D dogCollider;
     private bool isPopping = false; // 🌟 ป้องกันคลิกย้ำๆ ทำให้อนิเมชันบวมค้าง
     private int originalSortingOrder; // 🌟 เก็บค่า Order in layer เดิมไว้
+    private GameObject hintEffectObject;
+    private SpriteRenderer hintEffectRenderer;
+    private HintCircleEffect hintCircleEffect;
+    private static Sprite[] defaultHintSprites;
 
     SceneHandle sceneHandle
     {
-        get { return Gamemanager.Instance.currentZone.currentScene; }
+        get
+        {
+            if (Gamemanager.Instance != null && Gamemanager.Instance.currentZone != null && Gamemanager.Instance.currentZone.currentScene != null)
+            {
+                return Gamemanager.Instance.currentZone.currentScene;
+            }
+            return GetComponentInParent<SceneHandle>() ?? FindObjectOfType<SceneHandle>();
+        }
+    }
+
+    public Color GetFoundColor()
+    {
+        if (customFoundColor.a > 0.001f)
+        {
+            return customFoundColor;
+        }
+
+        if (sceneHandle != null)
+        {
+            return isSpecial ? sceneHandle.FoundSpecialDogColor : sceneHandle.FoundDogColor;
+        }
+
+        return isSpecial ? new Color32(255, 0, 206, 255) : new Color32(214, 130, 112, 255);
     }
 
     protected override void Awake()
@@ -75,6 +123,7 @@ public class Dog : Interaction
                 // ปิดการมองเห็น และ ปิดการคลิก
                 if (spriteRenderer != null) spriteRenderer.enabled = false;
                 if (dogCollider != null) dogCollider.enabled = false;
+                StopHintEffect();
                 break;
 
             case DogState.Visible:
@@ -87,21 +136,25 @@ public class Dog : Interaction
                     spriteRenderer.sortingOrder = originalSortingOrder; // คืนค่า Order ปกติ
                 }
                 if (dogCollider != null) dogCollider.enabled = true;
+                StopHintEffect();
                 break;
 
             case DogState.Hint:
-                // แสดงภาพหมาเฉลยลางๆ สีตามที่ตั้งไว้เป็นคำใบ้
+                // แสดงภาพหมา (สีฟ้า) และเล่นเอฟเฟกต์ 8 เฟรมวนลูป
                 if (spriteRenderer != null)
                 {
                     spriteRenderer.enabled = true;
                     if (spriteFound != null) spriteRenderer.sprite = spriteFound;
-                    spriteRenderer.color = sceneHandle.HintDogColor;
+                    Color hintColor = (sceneHandle != null) ? sceneHandle.HintDogColor : new Color32(0, 143, 255, 255);
+                    spriteRenderer.color = tintDogOnHint ? hintColor : Color.white;
                     spriteRenderer.sortingOrder = originalSortingOrder; // คืนค่า Order ปกติ
                 }
                 if (dogCollider != null) dogCollider.enabled = true;
+                StartHintEffect();
                 break;
 
             case DogState.Found:
+                StopHintEffect();
                 // เปลี่ยนเป็นภาพ B และคง Collider ไว้เผื่อคลิกเด้งดึ๋งเล่น
                 //เพิ่ม realDog
                 if (realDog)
@@ -113,7 +166,7 @@ public class Dog : Interaction
                     {
                         spriteRenderer.enabled = true;
                         if (spriteFound != null) spriteRenderer.sprite = spriteFound;
-                        spriteRenderer.color = isSpecial ? sceneHandle.FoundSpecialDogColor : sceneHandle.FoundDogColor;
+                        spriteRenderer.color = GetFoundColor();
                         spriteRenderer.sortingOrder = 500; // 🌟 ดันเลเยอร์ให้ลอยเหนือฉาก
                         float fadeTime = 1.0f;
 
@@ -127,7 +180,7 @@ public class Dog : Interaction
                     {
                         spriteRenderer.enabled = true;
                         if (spriteFound != null) spriteRenderer.sprite = spriteFound;
-                        spriteRenderer.color = isSpecial ? sceneHandle.FoundSpecialDogColor : sceneHandle.FoundDogColor;
+                        spriteRenderer.color = GetFoundColor();
                         spriteRenderer.sortingOrder = 500; // 🌟 ดันเลเยอร์ให้ลอยเหนือฉาก
                     }
                     if (dogCollider != null) dogCollider.enabled = true;
@@ -156,11 +209,18 @@ public class Dog : Interaction
 
         base.OnMouseDown();
 
-        // 🌟 ทำอนิเมชันเด้งดึ๋งเสมอเวลากดโดน
-        if (!isPopping)
+        // 🌟 ทำอนิเมชันเด้งดึ๋งเฉพาะเมื่อเปิดใช้งาน (ค่าเริ่มต้น false = สลับรูปทันที ไม่มีอนิเมชันขยาย)
+        if (enablePopAnimation)
         {
-            StopAllCoroutines();
-            StartCoroutine(PopRoutine());
+            if (!isPopping)
+            {
+                StopAllCoroutines();
+                StartCoroutine(PopRoutine());
+            }
+        }
+        else
+        {
+            transform.localScale = originalScale;
         }
 
         // ========================================================
@@ -189,8 +249,108 @@ public class Dog : Interaction
 
     public void OnReset()
     {
+        StopHintEffect();
         ChangeState(startState);
         transform.localScale = originalScale;
+    }
+
+    private void OnDisable()
+    {
+        StopHintEffect();
+    }
+
+    private Sprite[] GetHintEffectSprites()
+    {
+        if (hintEffectSprites != null && hintEffectSprites.Length > 0 && hintEffectSprites[0] != null)
+        {
+            return hintEffectSprites;
+        }
+
+        if (defaultHintSprites == null || defaultHintSprites.Length == 0 || defaultHintSprites[0] == null)
+        {
+            defaultHintSprites = Resources.LoadAll<Sprite>("snack_effect");
+            if (defaultHintSprites == null || defaultHintSprites.Length == 0)
+            {
+                // ลองโหลดเรียงตามชื่อทีละรูป 1-8
+                List<Sprite> loaded = new List<Sprite>();
+                for (int i = 1; i <= 8; i++)
+                {
+                    Sprite s = Resources.Load<Sprite>($"snack_effect/snack-effect_highlight_{i}");
+                    if (s != null) loaded.Add(s);
+                }
+                if (loaded.Count > 0) defaultHintSprites = loaded.ToArray();
+            }
+
+            if (defaultHintSprites != null && defaultHintSprites.Length > 0)
+            {
+                System.Array.Sort(defaultHintSprites, (a, b) => string.Compare(a.name, b.name, System.StringComparison.Ordinal));
+            }
+        }
+
+        return defaultHintSprites;
+    }
+
+    private void StartHintEffect()
+    {
+        Sprite[] sprites = GetHintEffectSprites();
+        if (sprites == null || sprites.Length == 0)
+        {
+            Debug.LogWarning("⚠️ ไม่พบรูปเอฟเฟกต์ Snack ใน Resources/snack_effect");
+            return;
+        }
+
+        if (hintEffectObject == null)
+        {
+            hintEffectObject = new GameObject("SnackHintEffect");
+            hintEffectObject.transform.SetParent(transform, false);
+            hintEffectRenderer = hintEffectObject.AddComponent<SpriteRenderer>();
+            hintCircleEffect = hintEffectObject.AddComponent<HintCircleEffect>();
+        }
+
+        float dogSize = 1.5f;
+        if (spriteRenderer != null)
+        {
+            Vector3 centerOffset = transform.InverseTransformPoint(spriteRenderer.bounds.center);
+            hintEffectObject.transform.localPosition = new Vector3(centerOffset.x, centerOffset.y, 0f);
+            hintEffectRenderer.sortingLayerID = spriteRenderer.sortingLayerID;
+
+            int baseOrder = spriteRenderer.sortingOrder;
+            if (blockingObstacle != null)
+            {
+                var obsRenderers = blockingObstacle.GetComponentsInChildren<SpriteRenderer>(true);
+                foreach (var r in obsRenderers)
+                {
+                    if (r != null) baseOrder = Mathf.Max(baseOrder, r.sortingOrder);
+                }
+            }
+            hintEffectRenderer.sortingOrder = baseOrder + 10;
+
+            if (spriteRenderer.sprite != null)
+            {
+                dogSize = Mathf.Max(spriteRenderer.bounds.size.x, spriteRenderer.bounds.size.y);
+            }
+        }
+        else
+        {
+            hintEffectObject.transform.localPosition = Vector3.zero;
+        }
+
+        // วงแหวนในภาพขนาด ~1.72 world units ให้ขยายกว้างกว่าตัวหมา 1.35 เท่าเป็นอย่างน้อย
+        float targetEffectSize = Mathf.Max(dogSize * 1.35f, 2.2f) * hintEffectScale;
+        float baseRingSize = 1.72f;
+        float finalWorldScale = targetEffectSize / baseRingSize;
+        float parentScale = transform.lossyScale.x != 0 ? Mathf.Abs(transform.lossyScale.x) : 1f;
+
+        hintEffectObject.transform.localScale = Vector3.one * (finalWorldScale / parentScale);
+        hintCircleEffect.Play(sprites, hintAnimationFPS);
+    }
+
+    private void StopHintEffect()
+    {
+        if (hintCircleEffect != null)
+        {
+            hintCircleEffect.Stop();
+        }
     }
 
     public void OnHint()
@@ -246,7 +406,7 @@ public class Dog : Interaction
             {
                 originalSpriteBeforeAlt = spriteRenderer.sprite;
                 spriteRenderer.sprite = spriteFound;
-                spriteRenderer.color = Color.white; // ปรับเป็นสีปกติให้เห็นชัดๆ
+                spriteRenderer.color = GetFoundColor();
                 isAltTesting = true;
             }
         }
@@ -278,7 +438,7 @@ public class Dog : Interaction
                         if (dog.spriteRenderer.sprite != dog.spriteFound)
                         {
                             dog.spriteRenderer.sprite = dog.spriteFound;
-                            dog.spriteRenderer.color = Color.white;
+                            dog.spriteRenderer.color = dog.GetFoundColor();
                         }
                     }
                 }
@@ -296,6 +456,7 @@ public class Dog : Interaction
                         if (dog.spriteRenderer.sprite != target)
                         {
                             dog.spriteRenderer.sprite = target;
+                            dog.spriteRenderer.color = (dog.startState == DogState.Found) ? dog.GetFoundColor() : Color.white;
                         }
                     }
                 }

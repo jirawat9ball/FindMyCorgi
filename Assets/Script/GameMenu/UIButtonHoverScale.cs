@@ -1,55 +1,161 @@
 using System.Collections;
 using UnityEngine;
-using UnityEngine.EventSystems; // µÈÕß using µ—«π’È∂÷ß®–®—∫ Event ‡¡“ Ï‰¥È
+using UnityEngine.EventSystems;
+using UnityEngine.UI;
 
-public class UIButtonHoverScale : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
+public class UIButtonHoverScale : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler, IPointerDownHandler, IPointerUpHandler
 {
     [Header("Hover Settings")]
-    [Tooltip("¢π“¥∑’Ë®–¢¬“¬‡æ‘Ë¡ ‡™Ëπ 1.1 §◊Õ„À≠Ë¢÷Èπ 10%")]
-    public float scaleMultiplier = 1.1f;
+    [Tooltip("‡∏Ç‡∏ô‡∏≤‡∏î‡∏ó‡∏µ‡πà‡∏à‡∏∞‡∏Ç‡∏¢‡∏≤‡∏¢ ‡πÄ‡∏ä‡πà‡∏ô 1.2 ‡∏Ñ‡∏∑‡∏≠‡πÉ‡∏´‡∏ç‡πà‡∏Ç‡∏∂‡πâ‡∏ô 20%")]
+    public float scaleMultiplier = 1.2f;
 
-    [Tooltip("§«“¡‡√Á«„π°“√¢¬“¬µ—«")]
-    public float scaleSpeed = 15f;
+    [Tooltip("‡∏Ñ‡∏ß‡∏≤‡∏°‡πÄ‡∏£‡πá‡∏ß‡πÉ‡∏ô‡∏Å‡∏≤‡∏£‡∏Ç‡∏¢‡∏≤‡∏¢‡∏ï‡∏±‡∏ß")]
+    public float scaleSpeed = 25f;
 
-    private Vector3 originalScale;
+    [Header("Press Settings")]
+    [Tooltip("‡πÄ‡∏õ‡∏¥‡∏î‡πÉ‡∏ä‡πâ‡∏á‡∏≤‡∏ô‡πÄ‡∏≠‡∏ü‡πÄ‡∏ü‡∏Å‡∏ï‡πå‡πÄ‡∏°‡∏∑‡πà‡∏≠‡∏Ñ‡∏•‡∏¥‡∏Å/‡∏Å‡∏î")]
+    public bool enablePressEffect = true;
+
+    [Tooltip("‡∏Ç‡∏ô‡∏≤‡∏î‡πÄ‡∏°‡∏∑‡πà‡∏≠‡∏Å‡∏î‡∏•‡∏á‡πÑ‡∏õ ‡πÄ‡∏ä‡πà‡∏ô 0.85 ‡∏Ñ‡∏∑‡∏≠‡∏ö‡∏∏‡πã‡∏°‡∏•‡∏á‡πÑ‡∏õ")]
+    public float pressedScaleMultiplier = 0.85f;
+
+    private Vector3 originalScale = Vector3.one;
     private Coroutine scaleCoroutine;
+    private bool isHovered = false;
+    private bool isPressed = false;
+    private Selectable selectable;
+    private bool initialized = false;
+
+    private void Awake()
+    {
+        InitializeScale();
+    }
 
     private void Start()
     {
-        // ∫—π∑÷°¢π“¥¥—Èß‡¥‘¡¢ÕßªÿË¡‡Õ“‰«ÈµÕπ‡√‘Ë¡‡°¡
-        originalScale = Vector3.one;
+        InitializeScale();
     }
 
-    // ∑”ß“π‡¡◊ËÕ‡Õ“‡¡“ Ï¡“ "™’È" (Hover)
+    private void InitializeScale()
+    {
+        if (!initialized)
+        {
+            originalScale = transform.localScale;
+            if (originalScale.x <= 0.001f || originalScale.y <= 0.001f)
+            {
+                originalScale = Vector3.one;
+            }
+            selectable = GetComponent<Selectable>();
+            initialized = true;
+        }
+    }
+
+    private void OnEnable()
+    {
+        InitializeScale();
+        transform.localScale = originalScale;
+        isHovered = false;
+        isPressed = false;
+    }
+
+    private void OnDisable()
+    {
+        if (scaleCoroutine != null)
+        {
+            StopCoroutine(scaleCoroutine);
+            scaleCoroutine = null;
+        }
+        if (initialized)
+        {
+            transform.localScale = originalScale;
+        }
+        isHovered = false;
+        isPressed = false;
+    }
+
+    private bool IsInteractable()
+    {
+        return selectable == null || selectable.interactable;
+    }
+
     public void OnPointerEnter(PointerEventData eventData)
     {
-        if (scaleCoroutine != null) StopCoroutine(scaleCoroutine);
+        if (!IsInteractable()) return;
 
-        //  —Ëß¢¬“¬¢π“¥
-        Vector3 targetScale = originalScale * scaleMultiplier;
-        scaleCoroutine = StartCoroutine(ScaleRoutine(targetScale));
+        isHovered = true;
+        if (!isPressed)
+        {
+            AnimateToScale(originalScale * scaleMultiplier);
+        }
     }
 
-    // ∑”ß“π‡¡◊ËÕ‡Õ“‡¡“ Ï "ÕÕ°"
     public void OnPointerExit(PointerEventData eventData)
     {
-        if (scaleCoroutine != null) StopCoroutine(scaleCoroutine);
-
-        //  —ËßÀ¥°≈—∫‰ª¢π“¥‡¥‘¡
-        scaleCoroutine = StartCoroutine(ScaleRoutine(originalScale));
+        isHovered = false;
+        if (!isPressed)
+        {
+            AnimateToScale(originalScale);
+        }
     }
 
-    // µ—«®—¥°“√·Õπ‘‡¡™—π„ÀÈ°“√¬ËÕ/¢¬“¬¥Ÿ ¡Ÿ∑ (Smooth)
-    private IEnumerator ScaleRoutine(Vector3 targetScale)
+    public void OnPointerDown(PointerEventData eventData)
     {
-        // „™È Lerp §ËÕ¬Ê ª√—∫¢π“¥‰ªÀ“‡ªÈ“À¡“¬
-        while (Vector3.Distance(transform.localScale, targetScale) > 0.01f)
+        if (!IsInteractable() || !enablePressEffect) return;
+
+        isPressed = true;
+        AnimateToScale(originalScale * pressedScaleMultiplier);
+    }
+
+    public void OnPointerUp(PointerEventData eventData)
+    {
+        isPressed = false;
+        if (!IsInteractable())
         {
-            transform.localScale = Vector3.Lerp(transform.localScale, targetScale, Time.deltaTime * scaleSpeed);
-            yield return null; // √Õ‡ø√¡∂—¥‰ª
+            AnimateToScale(originalScale);
+            return;
         }
 
-        // ∫—ß§—∫„ÀÈ¢π“¥‡ªÍ–Ê „πµÕπ®∫
+        if (isHovered)
+        {
+            AnimateToScale(originalScale * scaleMultiplier);
+        }
+        else
+        {
+            AnimateToScale(originalScale);
+        }
+    }
+
+    private void AnimateToScale(Vector3 targetScale)
+    {
+        if (gameObject.activeInHierarchy)
+        {
+            if (scaleCoroutine != null) StopCoroutine(scaleCoroutine);
+            scaleCoroutine = StartCoroutine(ScaleRoutine(targetScale));
+        }
+        else
+        {
+            transform.localScale = targetScale;
+        }
+    }
+
+    private IEnumerator ScaleRoutine(Vector3 targetScale)
+    {
+        while (Vector3.Distance(transform.localScale, targetScale) > 0.005f)
+        {
+            transform.localScale = Vector3.Lerp(transform.localScale, targetScale, Time.unscaledDeltaTime * scaleSpeed);
+            yield return null;
+        }
+
         transform.localScale = targetScale;
+        scaleCoroutine = null;
+    }
+
+    public void ResetScale()
+    {
+        if (scaleCoroutine != null) StopCoroutine(scaleCoroutine);
+        if (initialized) transform.localScale = originalScale;
+        isHovered = false;
+        isPressed = false;
     }
 }
+

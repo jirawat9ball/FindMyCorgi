@@ -103,7 +103,11 @@ public class UIManager : MonoBehaviour
         if (PanelCamp != null) PanelCamp.SetActive(false);
         if (GameMenu != null) GameMenu.SetActive(false);
         if (ThankYouPanel != null) ThankYouPanel.SetActive(true);
-        if (uiIngame != null) uiIngame.panelPopUpManager.CloseAllPopUp();
+        if (RaycastBlocker != null) RaycastBlocker.SetActive(false);
+        if (uiIngame != null && uiIngame.panelPopUpManager != null)
+        {
+            uiIngame.panelPopUpManager.CloseAllPopUp();
+        }
     }
 
     public void CloseThankYouAndGoHome()

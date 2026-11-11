@@ -94,9 +94,6 @@ public class PanalPopUpManager : MonoBehaviour
     }
     public void CloseAllPopUp()
     {
-        // 🌟 ถ้ากำลังรันแอนิเมชันปิดตัวสุดท้ายอยู่แล้ว (Count = 0) ก็ปล่อยให้มันปิดจนจบ ไม่ต้องขัดจังหวะ
-        if (PopUplayer.Count == 0) return; 
-
         StopAllCoroutines();
         
         // 🌟 บังคับปิดทุกหน้าต่างทันที (ป้องกันแอนิเมชันค้างเวลาถูกสั่งปิดรัวๆ)

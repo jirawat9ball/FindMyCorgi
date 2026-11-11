@@ -4,9 +4,16 @@ using static CameraPan;
 
 public class SceneHandle : MonoBehaviour
 {
-    public Color FoundSpecialDogColor = new Color32(255, 0, 206, 255);
+    [Header("Dog Highlight Colors (สีไฮไลท์หมาเมื่อหาเจอ)")]
+    [Tooltip("สีไฮไลท์หมาปกติเมื่อหาเจอ (Normal Dog)")]
     public Color FoundDogColor = new Color32(214, 130, 112, 255);
+
+    [Tooltip("สีไฮไลท์หมาพิเศษเมื่อหาเจอ (Special Dog)")]
+    public Color FoundSpecialDogColor = new Color32(255, 0, 206, 255);
+
+    [Tooltip("สีไฮไลท์หมาตอนกดใช้ Snack คำใบ้ (Hint Dog)")]
     public Color HintDogColor = new Color32(0, 143, 255, 255);
+
     [Header("Canera set")]
     public float ToggleRangeZoom = 14f;
     public float maxZoom = 14f;
@@ -185,7 +192,7 @@ public class SceneHandle : MonoBehaviour
     {
         if (targetSpriteRenderer != null) return targetSpriteRenderer;
 
-        SpriteRenderer[] allRenderers = GetComponentsInChildren<SpriteRenderer>(false);
+        SpriteRenderer[] allRenderers = GetComponentsInChildren<SpriteRenderer>(true);
         foreach (SpriteRenderer sr in allRenderers)
         {
             if (sr.gameObject.name.ToUpper().Contains("SCN"))
@@ -231,7 +238,7 @@ public class SceneHandle : MonoBehaviour
 
             if (targetSpriteRenderer == null)
             {
-                SpriteRenderer[] srs = GetComponentsInChildren<SpriteRenderer>(false);
+                SpriteRenderer[] srs = GetComponentsInChildren<SpriteRenderer>(true);
                 if (srs.Length > 0) targetSpriteRenderer = srs[0];
             }
 
@@ -344,11 +351,23 @@ public class SceneHandle : MonoBehaviour
         return null;
     }
 
+    public bool HasUnfoundDogs()
+    {
+        if (lostDogs == null) return false;
+        lostDogs.RemoveAll(d => d == null);
+        return lostDogs.Count > 0;
+    }
+
     public Vector3 lostDogsHint()
     {
+        if (lostDogs == null || lostDogs.Count == 0) return transform.position;
         int r = Random.Range(0, lostDogs.Count);
-        lostDogs[r].OnHint();
-        return lostDogs[r].transform.position;
+        if (lostDogs[r] != null)
+        {
+            lostDogs[r].OnHint();
+            return lostDogs[r].transform.position;
+        }
+        return transform.position;
     }
 
     public void AddLostItem(Dog itemName)

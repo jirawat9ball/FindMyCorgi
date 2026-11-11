@@ -13154,7 +13154,7 @@ MonoBehaviour:
   - {fileID: -4607496142979237375, guid: 27b376930f450894793e7e7a09446c71, type: 3}
   - {fileID: -4607496142979237375, guid: 27b376930f450894793e7e7a09446c71, type: 3}
   RequiredClick: 2
-  requiredDogsLimit: 38
+  requiredDogsLimit: 37
   dogLimitTxt: {fileID: 200544839}
   dogLimitBG: {fileID: 2099706000}
 --- !u!1 &967551035 stripped

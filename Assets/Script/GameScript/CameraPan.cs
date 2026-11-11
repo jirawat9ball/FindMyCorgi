@@ -127,34 +127,27 @@ public class CameraPan : MonoBehaviour
         float minY = spriteBounds.min.y + cameraHalfHeight;
         float maxY = spriteBounds.max.y - cameraHalfHeight;
         Vector3 center = spriteBounds.center;
-
-        bool FitsideX = position.x <= minX && position.x >= maxX;
-        bool FitsideY = position.y <= minY && position.y >= maxY;
         center.z = position.z;
 
-        //Debug.Log("FitsideX " + FitsideX);
-        //Debug.Log("FitsideY " + FitsideY);
-
-        position.x = (FitsideX) ?  center.x : Mathf.Clamp(position.x, minX, maxX);
-        position.y =(FitsideY)  ? center.y : Mathf.Clamp(position.y, minY, maxY);
+        // ถ้าขนาดกล้องกว้าง/สูงกว่าภาพพื้นหลัง (min > max) ให้ล็อกไว้ตรงกลางฉาก เพื่อไม่ให้ภาพหลุดขอบหรือบัคหลุดไปนอกโลก
+        float clampedX = (minX > maxX) ? center.x : Mathf.Clamp(position.x, minX, maxX);
+        float clampedY = (minY > maxY) ? center.y : Mathf.Clamp(position.y, minY, maxY);
 
         switch (panType)
         {
             case TypePan.Horizontal:
-                position.y = targetCamera.transform.position.y; // Lock Y
-                position.x = Mathf.Clamp(position.x, minX, maxX);
+                position.y = (minY > maxY) ? center.y : targetCamera.transform.position.y; // Lock Y
+                position.x = clampedX;
                 break;
             case TypePan.Vertical:
-                position.x = targetCamera.transform.position.x; // Lock X
-                position.y = Mathf.Clamp(position.y, minY, maxY);
+                position.x = (minX > maxX) ? center.x : targetCamera.transform.position.x; // Lock X
+                position.y = clampedY;
                 break;
             case TypePan.Free:
-                // If inside, clamp normally.
-                position.x = Mathf.Clamp(position.x, minX, maxX);
-                position.y = Mathf.Clamp(position.y, minY, maxY);
+                position.x = clampedX;
+                position.y = clampedY;
                 break;
             case TypePan.Fix:
-                center.z = position.z; // Keep the original Z.
                 position = center;
                 break;
         }

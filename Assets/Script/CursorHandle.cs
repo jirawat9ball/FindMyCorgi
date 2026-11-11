@@ -1,4 +1,4 @@
-﻿using UnityEngine;
+using UnityEngine;
 
 public class CursorHandle : MonoBehaviour
 {
@@ -21,6 +21,7 @@ public class CursorHandle : MonoBehaviour
     [Header("Settings")]
     public CursorSize currentSize = CursorSize.Medium; // เปลี่ยนชื่อเป็น currentSize ให้ตรงความหมาย
     public Vector2 hotspot = Vector2.zero;
+    public CursorMode cursorMode = CursorMode.Auto; // 🌟 ค่าเริ่มต้นเป็น Auto เพื่อให้ใช้ Hardware Cursor ลื่นไหล ไม่หน่วง และสีไม่มืด
 
     [Header("Current State")]
     public int currentIndex;
@@ -107,13 +108,13 @@ public class CursorHandle : MonoBehaviour
 
             if (selectedTexture != null)
             {
-                Cursor.SetCursor(selectedTexture, hotspot, CursorMode.ForceSoftware);
+                Cursor.SetCursor(selectedTexture, hotspot, cursorMode);
             }
         }
         else
         {
             // 🌟 เซฟตี้: ถ้าไอเทมดันส่ง Array มาแค่รูปเดียว ให้บังคับใช้รูปแรกเลย เกมจะได้ไม่แครช
-            Cursor.SetCursor(activeCursorTextures[0], hotspot, CursorMode.ForceSoftware);
+            Cursor.SetCursor(activeCursorTextures[0], hotspot, cursorMode);
         }
     }
 }
