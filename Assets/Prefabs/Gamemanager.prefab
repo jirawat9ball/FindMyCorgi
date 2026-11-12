@@ -5611,7 +5611,7 @@ MonoBehaviour:
       m_Calls: []
   m_Sprite: {fileID: -8651504023363062625, guid: 045501e2446fa5248a07895efa0e5037, type: 3}
   m_Type: 0
-  m_PreserveAspect: 0
+  m_PreserveAspect: 1
   m_FillCenter: 1
   m_FillMethod: 4
   m_FillAmount: 1
@@ -8149,7 +8149,7 @@ MonoBehaviour:
   m_text: infomation item place this here
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 7f5365213b2b67d4aa9d45fa2981495d, type: 2}
-  m_sharedMaterial: {fileID: -8026029264423952053, guid: 7f5365213b2b67d4aa9d45fa2981495d, type: 2}
+  m_sharedMaterial: {fileID: 2100000, guid: 33ac520950a651c4e8a99abe13356862, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -29775,7 +29775,7 @@ MonoBehaviour:
   m_text: Item Name
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 7f5365213b2b67d4aa9d45fa2981495d, type: 2}
-  m_sharedMaterial: {fileID: -8026029264423952053, guid: 7f5365213b2b67d4aa9d45fa2981495d, type: 2}
+  m_sharedMaterial: {fileID: 2100000, guid: 33ac520950a651c4e8a99abe13356862, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -31516,7 +31516,7 @@ MonoBehaviour:
       m_Calls: []
   m_Sprite: {fileID: -7076252575194574074, guid: a22044b63b8ff5c4ba8fa0ddfb1548d0, type: 3}
   m_Type: 0
-  m_PreserveAspect: 0
+  m_PreserveAspect: 1
   m_FillCenter: 1
   m_FillMethod: 4
   m_FillAmount: 1
@@ -31802,7 +31802,7 @@ MonoBehaviour:
       m_Calls: []
   m_Sprite: {fileID: -8606612158757239074, guid: 8e3586886896a6c41aa1848bfef12bc2, type: 3}
   m_Type: 0
-  m_PreserveAspect: 0
+  m_PreserveAspect: 1
   m_FillCenter: 1
   m_FillMethod: 4
   m_FillAmount: 1

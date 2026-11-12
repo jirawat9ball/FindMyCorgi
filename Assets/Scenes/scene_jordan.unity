@@ -289,6 +289,12 @@ MonoBehaviour:
   currentState: 0
   spriteNotFound: {fileID: 0}
   spriteFound: {fileID: 4446644338938862202, guid: 05578193b7dde324cb3adeb496f897ae, type: 3}
+  enablePopAnimation: 0
+  customFoundColor: {r: 0, g: 0, b: 0, a: 0}
+  hintEffectSprites: []
+  hintAnimationFPS: 10
+  hintEffectScale: 1
+  tintDogOnHint: 0
   blockingObstacle: {fileID: 0}
 --- !u!212 &9479783
 SpriteRenderer:
@@ -654,6 +660,12 @@ MonoBehaviour:
   currentState: 0
   spriteNotFound: {fileID: 0}
   spriteFound: {fileID: 8091655257169185710, guid: 05578193b7dde324cb3adeb496f897ae, type: 3}
+  enablePopAnimation: 0
+  customFoundColor: {r: 0, g: 0, b: 0, a: 0}
+  hintEffectSprites: []
+  hintAnimationFPS: 10
+  hintEffectScale: 1
+  tintDogOnHint: 0
   blockingObstacle: {fileID: 0}
 --- !u!212 &57995241
 SpriteRenderer:
@@ -850,6 +862,12 @@ MonoBehaviour:
   currentState: 0
   spriteNotFound: {fileID: 58363240359196821, guid: 27b376930f450894793e7e7a09446c71, type: 3}
   spriteFound: {fileID: 333907069522026976, guid: 27b376930f450894793e7e7a09446c71, type: 3}
+  enablePopAnimation: 0
+  customFoundColor: {r: 0, g: 0, b: 0, a: 0}
+  hintEffectSprites: []
+  hintAnimationFPS: 10
+  hintEffectScale: 1
+  tintDogOnHint: 0
   blockingObstacle: {fileID: 0}
 --- !u!61 &79955754
 BoxCollider2D:
@@ -941,6 +959,12 @@ MonoBehaviour:
   currentState: 0
   spriteNotFound: {fileID: 6220853383595660777, guid: 27b376930f450894793e7e7a09446c71, type: 3}
   spriteFound: {fileID: -868870561460511798, guid: 27b376930f450894793e7e7a09446c71, type: 3}
+  enablePopAnimation: 0
+  customFoundColor: {r: 0, g: 0, b: 0, a: 0}
+  hintEffectSprites: []
+  hintAnimationFPS: 10
+  hintEffectScale: 1
+  tintDogOnHint: 0
   blockingObstacle: {fileID: 0}
 --- !u!61 &94719439
 BoxCollider2D:
@@ -1264,6 +1288,12 @@ MonoBehaviour:
   currentState: 0
   spriteNotFound: {fileID: 0}
   spriteFound: {fileID: 5547023240547996727, guid: 05578193b7dde324cb3adeb496f897ae, type: 3}
+  enablePopAnimation: 0
+  customFoundColor: {r: 0, g: 0, b: 0, a: 0}
+  hintEffectSprites: []
+  hintAnimationFPS: 10
+  hintEffectScale: 1
+  tintDogOnHint: 0
   blockingObstacle: {fileID: 0}
 --- !u!212 &107069644
 SpriteRenderer:
@@ -1357,6 +1387,12 @@ MonoBehaviour:
   currentState: 0
   spriteNotFound: {fileID: -4967878833840739815, guid: 27b376930f450894793e7e7a09446c71, type: 3}
   spriteFound: {fileID: -7611390908111025952, guid: 27b376930f450894793e7e7a09446c71, type: 3}
+  enablePopAnimation: 0
+  customFoundColor: {r: 0, g: 0, b: 0, a: 0}
+  hintEffectSprites: []
+  hintAnimationFPS: 10
+  hintEffectScale: 1
+  tintDogOnHint: 0
   blockingObstacle: {fileID: 0}
 --- !u!61 &108493810
 BoxCollider2D:
@@ -1755,6 +1791,12 @@ MonoBehaviour:
   currentState: 0
   spriteNotFound: {fileID: 0}
   spriteFound: {fileID: 5584306000643032468, guid: 05578193b7dde324cb3adeb496f897ae, type: 3}
+  enablePopAnimation: 0
+  customFoundColor: {r: 0, g: 0, b: 0, a: 0}
+  hintEffectSprites: []
+  hintAnimationFPS: 10
+  hintEffectScale: 1
+  tintDogOnHint: 0
   blockingObstacle: {fileID: 0}
 --- !u!212 &127621746
 SpriteRenderer:
@@ -2371,6 +2413,12 @@ MonoBehaviour:
   currentState: 0
   spriteNotFound: {fileID: -3050237919297888417, guid: 27b376930f450894793e7e7a09446c71, type: 3}
   spriteFound: {fileID: 6891630450713198127, guid: 27b376930f450894793e7e7a09446c71, type: 3}
+  enablePopAnimation: 0
+  customFoundColor: {r: 0, g: 0, b: 0, a: 0}
+  hintEffectSprites: []
+  hintAnimationFPS: 10
+  hintEffectScale: 1
+  tintDogOnHint: 0
   blockingObstacle: {fileID: 0}
 --- !u!61 &209062296
 BoxCollider2D:
@@ -2526,6 +2574,12 @@ MonoBehaviour:
   currentState: 0
   spriteNotFound: {fileID: 0}
   spriteFound: {fileID: 3167767427910718639, guid: 05578193b7dde324cb3adeb496f897ae, type: 3}
+  enablePopAnimation: 0
+  customFoundColor: {r: 0, g: 0, b: 0, a: 0}
+  hintEffectSprites: []
+  hintAnimationFPS: 10
+  hintEffectScale: 1
+  tintDogOnHint: 0
   blockingObstacle: {fileID: 0}
 --- !u!212 &219861607
 SpriteRenderer:
@@ -2747,8 +2801,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 591fa4dc66166bf488c3f3e637b1bf70, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SceneHandle
-  FoundSpecialDogColor: {r: 1, g: 0, b: 0.80784315, a: 1}
   FoundDogColor: {r: 0.8392157, g: 0.50980395, b: 0.4392157, a: 1}
+  FoundSpecialDogColor: {r: 1, g: 0, b: 0.80784315, a: 1}
   HintDogColor: {r: 0, g: 0.56078434, b: 1, a: 1}
   ToggleRangeZoom: 12
   maxZoom: 14
@@ -3045,6 +3099,12 @@ MonoBehaviour:
   currentState: 0
   spriteNotFound: {fileID: 0}
   spriteFound: {fileID: 8564108610111196899, guid: 05578193b7dde324cb3adeb496f897ae, type: 3}
+  enablePopAnimation: 0
+  customFoundColor: {r: 0, g: 0, b: 0, a: 0}
+  hintEffectSprites: []
+  hintAnimationFPS: 10
+  hintEffectScale: 1
+  tintDogOnHint: 0
   blockingObstacle: {fileID: 0}
 --- !u!212 &270120440
 SpriteRenderer:
@@ -3213,6 +3273,12 @@ MonoBehaviour:
   currentState: 0
   spriteNotFound: {fileID: 0}
   spriteFound: {fileID: 8091655257169185710, guid: 05578193b7dde324cb3adeb496f897ae, type: 3}
+  enablePopAnimation: 0
+  customFoundColor: {r: 0, g: 0, b: 0, a: 0}
+  hintEffectSprites: []
+  hintAnimationFPS: 10
+  hintEffectScale: 1
+  tintDogOnHint: 0
   blockingObstacle: {fileID: 0}
 --- !u!212 &271744887
 SpriteRenderer:
@@ -3306,6 +3372,12 @@ MonoBehaviour:
   currentState: 0
   spriteNotFound: {fileID: 5439442555793299438, guid: 27b376930f450894793e7e7a09446c71, type: 3}
   spriteFound: {fileID: -8105379365542487039, guid: 27b376930f450894793e7e7a09446c71, type: 3}
+  enablePopAnimation: 0
+  customFoundColor: {r: 0, g: 0, b: 0, a: 0}
+  hintEffectSprites: []
+  hintAnimationFPS: 10
+  hintEffectScale: 1
+  tintDogOnHint: 0
   blockingObstacle: {fileID: 0}
 --- !u!61 &279427906
 BoxCollider2D:
@@ -3461,6 +3533,12 @@ MonoBehaviour:
   currentState: 0
   spriteNotFound: {fileID: 0}
   spriteFound: {fileID: 8736018432633246442, guid: 05578193b7dde324cb3adeb496f897ae, type: 3}
+  enablePopAnimation: 0
+  customFoundColor: {r: 0, g: 0, b: 0, a: 0}
+  hintEffectSprites: []
+  hintAnimationFPS: 10
+  hintEffectScale: 1
+  tintDogOnHint: 0
   blockingObstacle: {fileID: 0}
 --- !u!212 &286547272
 SpriteRenderer:
@@ -3893,6 +3971,12 @@ MonoBehaviour:
   currentState: 0
   spriteNotFound: {fileID: 6183116666679317172, guid: ba4654aa7987be64a830aed8931bdd98, type: 3}
   spriteFound: {fileID: 4406808966874110706, guid: ba4654aa7987be64a830aed8931bdd98, type: 3}
+  enablePopAnimation: 0
+  customFoundColor: {r: 0, g: 0, b: 0, a: 0}
+  hintEffectSprites: []
+  hintAnimationFPS: 10
+  hintEffectScale: 1
+  tintDogOnHint: 0
   blockingObstacle: {fileID: 2099309863}
 --- !u!61 &314580363
 BoxCollider2D:
@@ -3973,6 +4057,12 @@ MonoBehaviour:
   currentState: 0
   spriteNotFound: {fileID: -2661727203256855251, guid: 27b376930f450894793e7e7a09446c71, type: 3}
   spriteFound: {fileID: -5163460289709047569, guid: 27b376930f450894793e7e7a09446c71, type: 3}
+  enablePopAnimation: 0
+  customFoundColor: {r: 0, g: 0, b: 0, a: 0}
+  hintEffectSprites: []
+  hintAnimationFPS: 10
+  hintEffectScale: 1
+  tintDogOnHint: 0
   blockingObstacle: {fileID: 0}
 --- !u!61 &317150049
 BoxCollider2D:
@@ -4053,6 +4143,12 @@ MonoBehaviour:
   currentState: 0
   spriteNotFound: {fileID: -4223142441080668118, guid: 27b376930f450894793e7e7a09446c71, type: 3}
   spriteFound: {fileID: -2989437835651565942, guid: 27b376930f450894793e7e7a09446c71, type: 3}
+  enablePopAnimation: 0
+  customFoundColor: {r: 0, g: 0, b: 0, a: 0}
+  hintEffectSprites: []
+  hintAnimationFPS: 10
+  hintEffectScale: 1
+  tintDogOnHint: 0
   blockingObstacle: {fileID: 0}
 --- !u!61 &331572905
 BoxCollider2D:
@@ -4245,6 +4341,12 @@ MonoBehaviour:
   currentState: 0
   spriteNotFound: {fileID: -6961674953895606693, guid: eb22940a27092b54494c53ca667c0b24, type: 3}
   spriteFound: {fileID: 1561822455508083766, guid: eb22940a27092b54494c53ca667c0b24, type: 3}
+  enablePopAnimation: 0
+  customFoundColor: {r: 0, g: 0, b: 0, a: 0}
+  hintEffectSprites: []
+  hintAnimationFPS: 10
+  hintEffectScale: 1
+  tintDogOnHint: 0
   blockingObstacle: {fileID: 861637116}
 --- !u!61 &348762450
 BoxCollider2D:
@@ -4400,6 +4502,12 @@ MonoBehaviour:
   currentState: 0
   spriteNotFound: {fileID: 0}
   spriteFound: {fileID: 5860233172556616182, guid: 05578193b7dde324cb3adeb496f897ae, type: 3}
+  enablePopAnimation: 0
+  customFoundColor: {r: 0, g: 0, b: 0, a: 0}
+  hintEffectSprites: []
+  hintAnimationFPS: 10
+  hintEffectScale: 1
+  tintDogOnHint: 0
   blockingObstacle: {fileID: 0}
 --- !u!212 &355029739
 SpriteRenderer:
@@ -4521,6 +4629,12 @@ MonoBehaviour:
   currentState: 0
   spriteNotFound: {fileID: -305606636024689430, guid: ba4654aa7987be64a830aed8931bdd98, type: 3}
   spriteFound: {fileID: -305606636024689430, guid: ba4654aa7987be64a830aed8931bdd98, type: 3}
+  enablePopAnimation: 0
+  customFoundColor: {r: 0, g: 0, b: 0, a: 0}
+  hintEffectSprites: []
+  hintAnimationFPS: 10
+  hintEffectScale: 1
+  tintDogOnHint: 0
   blockingObstacle: {fileID: 0}
 --- !u!61 &383969485
 BoxCollider2D:
@@ -4819,6 +4933,12 @@ MonoBehaviour:
   currentState: 0
   spriteNotFound: {fileID: 0}
   spriteFound: {fileID: 4624824777459256127, guid: 05578193b7dde324cb3adeb496f897ae, type: 3}
+  enablePopAnimation: 0
+  customFoundColor: {r: 0, g: 0, b: 0, a: 0}
+  hintEffectSprites: []
+  hintAnimationFPS: 10
+  hintEffectScale: 1
+  tintDogOnHint: 0
   blockingObstacle: {fileID: 0}
 --- !u!212 &408787521
 SpriteRenderer:
@@ -4987,6 +5107,12 @@ MonoBehaviour:
   currentState: 0
   spriteNotFound: {fileID: 0}
   spriteFound: {fileID: -8982412379635226856, guid: 05578193b7dde324cb3adeb496f897ae, type: 3}
+  enablePopAnimation: 0
+  customFoundColor: {r: 0, g: 0, b: 0, a: 0}
+  hintEffectSprites: []
+  hintAnimationFPS: 10
+  hintEffectScale: 1
+  tintDogOnHint: 0
   blockingObstacle: {fileID: 0}
 --- !u!212 &415636636
 SpriteRenderer:
@@ -5080,6 +5206,12 @@ MonoBehaviour:
   currentState: 0
   spriteNotFound: {fileID: -2092147040270015302, guid: 27b376930f450894793e7e7a09446c71, type: 3}
   spriteFound: {fileID: -6603182465702588457, guid: 27b376930f450894793e7e7a09446c71, type: 3}
+  enablePopAnimation: 0
+  customFoundColor: {r: 0, g: 0, b: 0, a: 0}
+  hintEffectSprites: []
+  hintAnimationFPS: 10
+  hintEffectScale: 1
+  tintDogOnHint: 0
   blockingObstacle: {fileID: 0}
 --- !u!61 &421928419
 BoxCollider2D:
@@ -5301,6 +5433,12 @@ MonoBehaviour:
   currentState: 0
   spriteNotFound: {fileID: 0}
   spriteFound: {fileID: 5545097617761486903, guid: 05578193b7dde324cb3adeb496f897ae, type: 3}
+  enablePopAnimation: 0
+  customFoundColor: {r: 0, g: 0, b: 0, a: 0}
+  hintEffectSprites: []
+  hintAnimationFPS: 10
+  hintEffectScale: 1
+  tintDogOnHint: 0
   blockingObstacle: {fileID: 0}
 --- !u!212 &449681751
 SpriteRenderer:
@@ -5469,6 +5607,12 @@ MonoBehaviour:
   currentState: 0
   spriteNotFound: {fileID: 0}
   spriteFound: {fileID: 5584306000643032468, guid: 05578193b7dde324cb3adeb496f897ae, type: 3}
+  enablePopAnimation: 0
+  customFoundColor: {r: 0, g: 0, b: 0, a: 0}
+  hintEffectSprites: []
+  hintAnimationFPS: 10
+  hintEffectScale: 1
+  tintDogOnHint: 0
   blockingObstacle: {fileID: 0}
 --- !u!212 &453993315
 SpriteRenderer:
@@ -5637,6 +5781,12 @@ MonoBehaviour:
   currentState: 0
   spriteNotFound: {fileID: 0}
   spriteFound: {fileID: 1673982259906140871, guid: 05578193b7dde324cb3adeb496f897ae, type: 3}
+  enablePopAnimation: 0
+  customFoundColor: {r: 0, g: 0, b: 0, a: 0}
+  hintEffectSprites: []
+  hintAnimationFPS: 10
+  hintEffectScale: 1
+  tintDogOnHint: 0
   blockingObstacle: {fileID: 0}
 --- !u!212 &457856109
 SpriteRenderer:
@@ -5796,6 +5946,12 @@ MonoBehaviour:
   currentState: 0
   spriteNotFound: {fileID: 5094344051744074990, guid: eb22940a27092b54494c53ca667c0b24, type: 3}
   spriteFound: {fileID: -6748764048807331549, guid: eb22940a27092b54494c53ca667c0b24, type: 3}
+  enablePopAnimation: 0
+  customFoundColor: {r: 0, g: 0, b: 0, a: 0}
+  hintEffectSprites: []
+  hintAnimationFPS: 10
+  hintEffectScale: 1
+  tintDogOnHint: 0
   blockingObstacle: {fileID: 2100631738}
 --- !u!61 &476084475
 BoxCollider2D:
@@ -5871,7 +6027,7 @@ Transform:
   m_GameObject: {fileID: 482661683}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -20.09, y: 8.62, z: -0.5}
+  m_LocalPosition: {x: -20.129997, y: 8.59, z: -0.5}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -6226,6 +6382,12 @@ MonoBehaviour:
   currentState: 0
   spriteNotFound: {fileID: 0}
   spriteFound: {fileID: 5584306000643032468, guid: 05578193b7dde324cb3adeb496f897ae, type: 3}
+  enablePopAnimation: 0
+  customFoundColor: {r: 0, g: 0, b: 0, a: 0}
+  hintEffectSprites: []
+  hintAnimationFPS: 10
+  hintEffectScale: 1
+  tintDogOnHint: 0
   blockingObstacle: {fileID: 0}
 --- !u!212 &498464437
 SpriteRenderer:
@@ -6380,6 +6542,12 @@ MonoBehaviour:
   currentState: 0
   spriteNotFound: {fileID: -8085481579338218599, guid: ba4654aa7987be64a830aed8931bdd98, type: 3}
   spriteFound: {fileID: 8604060619220755773, guid: ba4654aa7987be64a830aed8931bdd98, type: 3}
+  enablePopAnimation: 0
+  customFoundColor: {r: 0, g: 0, b: 0, a: 0}
+  hintEffectSprites: []
+  hintAnimationFPS: 10
+  hintEffectScale: 1
+  tintDogOnHint: 0
   blockingObstacle: {fileID: 1580270829}
 --- !u!61 &540106998
 BoxCollider2D:
@@ -6535,6 +6703,12 @@ MonoBehaviour:
   currentState: 0
   spriteNotFound: {fileID: 0}
   spriteFound: {fileID: 4492601590611685446, guid: 05578193b7dde324cb3adeb496f897ae, type: 3}
+  enablePopAnimation: 0
+  customFoundColor: {r: 0, g: 0, b: 0, a: 0}
+  hintEffectSprites: []
+  hintAnimationFPS: 10
+  hintEffectScale: 1
+  tintDogOnHint: 0
   blockingObstacle: {fileID: 0}
 --- !u!212 &540365150
 SpriteRenderer:
@@ -6628,6 +6802,12 @@ MonoBehaviour:
   currentState: 0
   spriteNotFound: {fileID: 2210191716598738460, guid: eb22940a27092b54494c53ca667c0b24, type: 3}
   spriteFound: {fileID: 647928901768674400, guid: eb22940a27092b54494c53ca667c0b24, type: 3}
+  enablePopAnimation: 0
+  customFoundColor: {r: 0, g: 0, b: 0, a: 0}
+  hintEffectSprites: []
+  hintAnimationFPS: 10
+  hintEffectScale: 1
+  tintDogOnHint: 0
   blockingObstacle: {fileID: 0}
 --- !u!61 &543122163
 BoxCollider2D:
@@ -6990,6 +7170,12 @@ MonoBehaviour:
   currentState: 0
   spriteNotFound: {fileID: 0}
   spriteFound: {fileID: 9092724901187916124, guid: 05578193b7dde324cb3adeb496f897ae, type: 3}
+  enablePopAnimation: 0
+  customFoundColor: {r: 0, g: 0, b: 0, a: 0}
+  hintEffectSprites: []
+  hintAnimationFPS: 10
+  hintEffectScale: 1
+  tintDogOnHint: 0
   blockingObstacle: {fileID: 0}
 --- !u!61 &592392669
 BoxCollider2D:
@@ -7129,6 +7315,12 @@ MonoBehaviour:
   currentState: 0
   spriteNotFound: {fileID: 7153989528103280545, guid: eb22940a27092b54494c53ca667c0b24, type: 3}
   spriteFound: {fileID: -7905389948304184411, guid: eb22940a27092b54494c53ca667c0b24, type: 3}
+  enablePopAnimation: 0
+  customFoundColor: {r: 0, g: 0, b: 0, a: 0}
+  hintEffectSprites: []
+  hintAnimationFPS: 10
+  hintEffectScale: 1
+  tintDogOnHint: 0
   blockingObstacle: {fileID: 1040482786}
 --- !u!61 &595127747
 BoxCollider2D:
@@ -7366,6 +7558,12 @@ MonoBehaviour:
   currentState: 0
   spriteNotFound: {fileID: 0}
   spriteFound: {fileID: -4628885686744075179, guid: 05578193b7dde324cb3adeb496f897ae, type: 3}
+  enablePopAnimation: 0
+  customFoundColor: {r: 0, g: 0, b: 0, a: 0}
+  hintEffectSprites: []
+  hintAnimationFPS: 10
+  hintEffectScale: 1
+  tintDogOnHint: 0
   blockingObstacle: {fileID: 0}
 --- !u!212 &597359969
 SpriteRenderer:
@@ -7534,6 +7732,12 @@ MonoBehaviour:
   currentState: 0
   spriteNotFound: {fileID: 0}
   spriteFound: {fileID: 3614313825107864397, guid: 05578193b7dde324cb3adeb496f897ae, type: 3}
+  enablePopAnimation: 0
+  customFoundColor: {r: 0, g: 0, b: 0, a: 0}
+  hintEffectSprites: []
+  hintAnimationFPS: 10
+  hintEffectScale: 1
+  tintDogOnHint: 0
   blockingObstacle: {fileID: 0}
 --- !u!212 &612595700
 SpriteRenderer:
@@ -7691,6 +7895,12 @@ MonoBehaviour:
   currentState: 0
   spriteNotFound: {fileID: 3088081011816701539, guid: ba4654aa7987be64a830aed8931bdd98, type: 3}
   spriteFound: {fileID: 4138087644089380514, guid: ba4654aa7987be64a830aed8931bdd98, type: 3}
+  enablePopAnimation: 0
+  customFoundColor: {r: 0, g: 0, b: 0, a: 0}
+  hintEffectSprites: []
+  hintAnimationFPS: 10
+  hintEffectScale: 1
+  tintDogOnHint: 0
   blockingObstacle: {fileID: 1389654243}
 --- !u!61 &621447747
 BoxCollider2D:
@@ -7846,6 +8056,12 @@ MonoBehaviour:
   currentState: 0
   spriteNotFound: {fileID: 0}
   spriteFound: {fileID: 5545097617761486903, guid: 05578193b7dde324cb3adeb496f897ae, type: 3}
+  enablePopAnimation: 0
+  customFoundColor: {r: 0, g: 0, b: 0, a: 0}
+  hintEffectSprites: []
+  hintAnimationFPS: 10
+  hintEffectScale: 1
+  tintDogOnHint: 0
   blockingObstacle: {fileID: 0}
 --- !u!212 &622049400
 SpriteRenderer:
@@ -8340,6 +8556,12 @@ MonoBehaviour:
   currentState: 0
   spriteNotFound: {fileID: 0}
   spriteFound: {fileID: -4628885686744075179, guid: 05578193b7dde324cb3adeb496f897ae, type: 3}
+  enablePopAnimation: 0
+  customFoundColor: {r: 0, g: 0, b: 0, a: 0}
+  hintEffectSprites: []
+  hintAnimationFPS: 10
+  hintEffectScale: 1
+  tintDogOnHint: 0
   blockingObstacle: {fileID: 0}
 --- !u!212 &667706524
 SpriteRenderer:
@@ -8508,6 +8730,12 @@ MonoBehaviour:
   currentState: 0
   spriteNotFound: {fileID: 0}
   spriteFound: {fileID: 5983032470598853253, guid: 05578193b7dde324cb3adeb496f897ae, type: 3}
+  enablePopAnimation: 0
+  customFoundColor: {r: 0, g: 0, b: 0, a: 0}
+  hintEffectSprites: []
+  hintAnimationFPS: 10
+  hintEffectScale: 1
+  tintDogOnHint: 0
   blockingObstacle: {fileID: 0}
 --- !u!212 &675091362
 SpriteRenderer:
@@ -8805,6 +9033,12 @@ MonoBehaviour:
   currentState: 0
   spriteNotFound: {fileID: -8725343944825584919, guid: 27b376930f450894793e7e7a09446c71, type: 3}
   spriteFound: {fileID: -8995097089595602951, guid: 27b376930f450894793e7e7a09446c71, type: 3}
+  enablePopAnimation: 0
+  customFoundColor: {r: 0, g: 0, b: 0, a: 0}
+  hintEffectSprites: []
+  hintAnimationFPS: 10
+  hintEffectScale: 1
+  tintDogOnHint: 0
   blockingObstacle: {fileID: 0}
 --- !u!61 &680351642
 BoxCollider2D:
@@ -8960,6 +9194,12 @@ MonoBehaviour:
   currentState: 0
   spriteNotFound: {fileID: 0}
   spriteFound: {fileID: 4492601590611685446, guid: 05578193b7dde324cb3adeb496f897ae, type: 3}
+  enablePopAnimation: 0
+  customFoundColor: {r: 0, g: 0, b: 0, a: 0}
+  hintEffectSprites: []
+  hintAnimationFPS: 10
+  hintEffectScale: 1
+  tintDogOnHint: 0
   blockingObstacle: {fileID: 0}
 --- !u!212 &687236154
 SpriteRenderer:
@@ -9373,6 +9613,12 @@ MonoBehaviour:
   currentState: 0
   spriteNotFound: {fileID: 0}
   spriteFound: {fileID: 8091655257169185710, guid: 05578193b7dde324cb3adeb496f897ae, type: 3}
+  enablePopAnimation: 0
+  customFoundColor: {r: 0, g: 0, b: 0, a: 0}
+  hintEffectSprites: []
+  hintAnimationFPS: 10
+  hintEffectScale: 1
+  tintDogOnHint: 0
   blockingObstacle: {fileID: 0}
 --- !u!212 &694147333
 SpriteRenderer:
@@ -9644,6 +9890,12 @@ MonoBehaviour:
   currentState: 0
   spriteNotFound: {fileID: 0}
   spriteFound: {fileID: 3167767427910718639, guid: 05578193b7dde324cb3adeb496f897ae, type: 3}
+  enablePopAnimation: 0
+  customFoundColor: {r: 0, g: 0, b: 0, a: 0}
+  hintEffectSprites: []
+  hintAnimationFPS: 10
+  hintEffectScale: 1
+  tintDogOnHint: 0
   blockingObstacle: {fileID: 0}
 --- !u!212 &706991168
 SpriteRenderer:
@@ -9737,6 +9989,12 @@ MonoBehaviour:
   currentState: 0
   spriteNotFound: {fileID: -8537314842077639412, guid: 27b376930f450894793e7e7a09446c71, type: 3}
   spriteFound: {fileID: -8537314842077639412, guid: 27b376930f450894793e7e7a09446c71, type: 3}
+  enablePopAnimation: 0
+  customFoundColor: {r: 0, g: 0, b: 0, a: 0}
+  hintEffectSprites: []
+  hintAnimationFPS: 10
+  hintEffectScale: 1
+  tintDogOnHint: 0
   blockingObstacle: {fileID: 0}
 --- !u!61 &712252904
 BoxCollider2D:
@@ -9812,6 +10070,12 @@ MonoBehaviour:
   currentState: 0
   spriteNotFound: {fileID: 7721169105029492240, guid: ba4654aa7987be64a830aed8931bdd98, type: 3}
   spriteFound: {fileID: -5425719729529035334, guid: ba4654aa7987be64a830aed8931bdd98, type: 3}
+  enablePopAnimation: 0
+  customFoundColor: {r: 0, g: 0, b: 0, a: 0}
+  hintEffectSprites: []
+  hintAnimationFPS: 10
+  hintEffectScale: 1
+  tintDogOnHint: 0
   blockingObstacle: {fileID: 1951559812}
 --- !u!61 &718966475
 BoxCollider2D:
@@ -9892,6 +10156,12 @@ MonoBehaviour:
   currentState: 0
   spriteNotFound: {fileID: 643678980373624426, guid: 27b376930f450894793e7e7a09446c71, type: 3}
   spriteFound: {fileID: 177285873811653654, guid: 27b376930f450894793e7e7a09446c71, type: 3}
+  enablePopAnimation: 0
+  customFoundColor: {r: 0, g: 0, b: 0, a: 0}
+  hintEffectSprites: []
+  hintAnimationFPS: 10
+  hintEffectScale: 1
+  tintDogOnHint: 0
   blockingObstacle: {fileID: 0}
 --- !u!61 &736062541
 BoxCollider2D:
@@ -9984,6 +10254,12 @@ MonoBehaviour:
   currentState: 0
   spriteNotFound: {fileID: 4808383410290073956, guid: 27b376930f450894793e7e7a09446c71, type: 3}
   spriteFound: {fileID: -2426719258689442072, guid: 27b376930f450894793e7e7a09446c71, type: 3}
+  enablePopAnimation: 0
+  customFoundColor: {r: 0, g: 0, b: 0, a: 0}
+  hintEffectSprites: []
+  hintAnimationFPS: 10
+  hintEffectScale: 1
+  tintDogOnHint: 0
   blockingObstacle: {fileID: 693342886}
 --- !u!61 &737369381
 BoxCollider2D:
@@ -10139,6 +10415,12 @@ MonoBehaviour:
   currentState: 0
   spriteNotFound: {fileID: 0}
   spriteFound: {fileID: 7995229652505530145, guid: 05578193b7dde324cb3adeb496f897ae, type: 3}
+  enablePopAnimation: 0
+  customFoundColor: {r: 0, g: 0, b: 0, a: 0}
+  hintEffectSprites: []
+  hintAnimationFPS: 10
+  hintEffectScale: 1
+  tintDogOnHint: 0
   blockingObstacle: {fileID: 0}
 --- !u!212 &738071778
 SpriteRenderer:
@@ -10298,6 +10580,12 @@ MonoBehaviour:
   currentState: 0
   spriteNotFound: {fileID: -3910963810922252074, guid: 27b376930f450894793e7e7a09446c71, type: 3}
   spriteFound: {fileID: -384104891359493786, guid: 27b376930f450894793e7e7a09446c71, type: 3}
+  enablePopAnimation: 0
+  customFoundColor: {r: 0, g: 0, b: 0, a: 0}
+  hintEffectSprites: []
+  hintAnimationFPS: 10
+  hintEffectScale: 1
+  tintDogOnHint: 0
   blockingObstacle: {fileID: 0}
 --- !u!61 &770741128
 BoxCollider2D:
@@ -10375,8 +10663,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 591fa4dc66166bf488c3f3e637b1bf70, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  FoundSpecialDogColor: {r: 1, g: 0, b: 0.80784315, a: 1}
   FoundDogColor: {r: 0.83921576, g: 0.50980395, b: 0.43921572, a: 1}
+  FoundSpecialDogColor: {r: 1, g: 0, b: 0.80784315, a: 1}
   HintDogColor: {r: 0, g: 0.5608423, b: 1, a: 1}
   ToggleRangeZoom: 12
   maxZoom: 14
@@ -10528,6 +10816,12 @@ MonoBehaviour:
   currentState: 0
   spriteNotFound: {fileID: 1167074272982187781, guid: eb22940a27092b54494c53ca667c0b24, type: 3}
   spriteFound: {fileID: -7075038879237409484, guid: eb22940a27092b54494c53ca667c0b24, type: 3}
+  enablePopAnimation: 0
+  customFoundColor: {r: 0, g: 0, b: 0, a: 0}
+  hintEffectSprites: []
+  hintAnimationFPS: 10
+  hintEffectScale: 1
+  tintDogOnHint: 0
   blockingObstacle: {fileID: 1578994049}
 --- !u!61 &786720335
 BoxCollider2D:
@@ -10683,6 +10977,12 @@ MonoBehaviour:
   currentState: 0
   spriteNotFound: {fileID: 0}
   spriteFound: {fileID: 5547023240547996727, guid: 05578193b7dde324cb3adeb496f897ae, type: 3}
+  enablePopAnimation: 0
+  customFoundColor: {r: 0, g: 0, b: 0, a: 0}
+  hintEffectSprites: []
+  hintAnimationFPS: 10
+  hintEffectScale: 1
+  tintDogOnHint: 0
   blockingObstacle: {fileID: 0}
 --- !u!212 &788212360
 SpriteRenderer:
@@ -10879,6 +11179,12 @@ MonoBehaviour:
   currentState: 0
   spriteNotFound: {fileID: 0}
   spriteFound: {fileID: 8736018432633246442, guid: 05578193b7dde324cb3adeb496f897ae, type: 3}
+  enablePopAnimation: 0
+  customFoundColor: {r: 0, g: 0, b: 0, a: 0}
+  hintEffectSprites: []
+  hintAnimationFPS: 10
+  hintEffectScale: 1
+  tintDogOnHint: 0
   blockingObstacle: {fileID: 0}
 --- !u!212 &794474872
 SpriteRenderer:
@@ -11292,6 +11598,12 @@ MonoBehaviour:
   currentState: 0
   spriteNotFound: {fileID: 0}
   spriteFound: {fileID: 3614313825107864397, guid: 05578193b7dde324cb3adeb496f897ae, type: 3}
+  enablePopAnimation: 0
+  customFoundColor: {r: 0, g: 0, b: 0, a: 0}
+  hintEffectSprites: []
+  hintAnimationFPS: 10
+  hintEffectScale: 1
+  tintDogOnHint: 0
   blockingObstacle: {fileID: 0}
 --- !u!212 &812260786
 SpriteRenderer:
@@ -11385,6 +11697,12 @@ MonoBehaviour:
   currentState: 0
   spriteNotFound: {fileID: 5256049920134617736, guid: eb22940a27092b54494c53ca667c0b24, type: 3}
   spriteFound: {fileID: 2866984534999904108, guid: eb22940a27092b54494c53ca667c0b24, type: 3}
+  enablePopAnimation: 0
+  customFoundColor: {r: 0, g: 0, b: 0, a: 0}
+  hintEffectSprites: []
+  hintAnimationFPS: 10
+  hintEffectScale: 1
+  tintDogOnHint: 0
   blockingObstacle: {fileID: 1995090892}
 --- !u!61 &814355247
 BoxCollider2D:
@@ -11540,6 +11858,12 @@ MonoBehaviour:
   currentState: 0
   spriteNotFound: {fileID: 0}
   spriteFound: {fileID: 1673982259906140871, guid: 05578193b7dde324cb3adeb496f897ae, type: 3}
+  enablePopAnimation: 0
+  customFoundColor: {r: 0, g: 0, b: 0, a: 0}
+  hintEffectSprites: []
+  hintAnimationFPS: 10
+  hintEffectScale: 1
+  tintDogOnHint: 0
   blockingObstacle: {fileID: 0}
 --- !u!212 &817724883
 SpriteRenderer:
@@ -11699,6 +12023,12 @@ MonoBehaviour:
   currentState: 0
   spriteNotFound: {fileID: 4086729384444739151, guid: 27b376930f450894793e7e7a09446c71, type: 3}
   spriteFound: {fileID: -5706702719231668115, guid: 27b376930f450894793e7e7a09446c71, type: 3}
+  enablePopAnimation: 0
+  customFoundColor: {r: 0, g: 0, b: 0, a: 0}
+  hintEffectSprites: []
+  hintAnimationFPS: 10
+  hintEffectScale: 1
+  tintDogOnHint: 0
   blockingObstacle: {fileID: 0}
 --- !u!61 &830998419
 BoxCollider2D:
@@ -11774,6 +12104,12 @@ MonoBehaviour:
   currentState: 0
   spriteNotFound: {fileID: -6813814788713022651, guid: ba4654aa7987be64a830aed8931bdd98, type: 3}
   spriteFound: {fileID: 8542088238621530577, guid: ba4654aa7987be64a830aed8931bdd98, type: 3}
+  enablePopAnimation: 0
+  customFoundColor: {r: 0, g: 0, b: 0, a: 0}
+  hintEffectSprites: []
+  hintAnimationFPS: 10
+  hintEffectScale: 1
+  tintDogOnHint: 0
   blockingObstacle: {fileID: 1097262483}
 --- !u!61 &839845173
 BoxCollider2D:
@@ -12210,6 +12546,12 @@ MonoBehaviour:
   currentState: 0
   spriteNotFound: {fileID: 0}
   spriteFound: {fileID: 1813253789698761303, guid: 05578193b7dde324cb3adeb496f897ae, type: 3}
+  enablePopAnimation: 0
+  customFoundColor: {r: 0, g: 0, b: 0, a: 0}
+  hintEffectSprites: []
+  hintAnimationFPS: 10
+  hintEffectScale: 1
+  tintDogOnHint: 0
   blockingObstacle: {fileID: 0}
 --- !u!212 &893092680
 SpriteRenderer:
@@ -12369,6 +12711,12 @@ MonoBehaviour:
   currentState: 0
   spriteNotFound: {fileID: -3672275269347995934, guid: 27b376930f450894793e7e7a09446c71, type: 3}
   spriteFound: {fileID: -1900902475295842944, guid: 27b376930f450894793e7e7a09446c71, type: 3}
+  enablePopAnimation: 0
+  customFoundColor: {r: 0, g: 0, b: 0, a: 0}
+  hintEffectSprites: []
+  hintAnimationFPS: 10
+  hintEffectScale: 1
+  tintDogOnHint: 0
   blockingObstacle: {fileID: 0}
 --- !u!61 &911943442
 BoxCollider2D:
@@ -12733,6 +13081,12 @@ MonoBehaviour:
   currentState: 0
   spriteNotFound: {fileID: 0}
   spriteFound: {fileID: 7995229652505530145, guid: 05578193b7dde324cb3adeb496f897ae, type: 3}
+  enablePopAnimation: 0
+  customFoundColor: {r: 0, g: 0, b: 0, a: 0}
+  hintEffectSprites: []
+  hintAnimationFPS: 10
+  hintEffectScale: 1
+  tintDogOnHint: 0
   blockingObstacle: {fileID: 0}
 --- !u!212 &938875843
 SpriteRenderer:
@@ -12900,6 +13254,12 @@ MonoBehaviour:
   currentState: 0
   spriteNotFound: {fileID: 9079430106191080581, guid: ba4654aa7987be64a830aed8931bdd98, type: 3}
   spriteFound: {fileID: -1732106733365957993, guid: ba4654aa7987be64a830aed8931bdd98, type: 3}
+  enablePopAnimation: 0
+  customFoundColor: {r: 0, g: 0, b: 0, a: 0}
+  hintEffectSprites: []
+  hintAnimationFPS: 10
+  hintEffectScale: 1
+  tintDogOnHint: 0
   blockingObstacle: {fileID: 310422675}
 --- !u!61 &950387554
 BoxCollider2D:
@@ -12975,6 +13335,12 @@ MonoBehaviour:
   currentState: 0
   spriteNotFound: {fileID: -8203127617178328931, guid: ba4654aa7987be64a830aed8931bdd98, type: 3}
   spriteFound: {fileID: -9108080842643316663, guid: ba4654aa7987be64a830aed8931bdd98, type: 3}
+  enablePopAnimation: 0
+  customFoundColor: {r: 0, g: 0, b: 0, a: 0}
+  hintEffectSprites: []
+  hintAnimationFPS: 10
+  hintEffectScale: 1
+  tintDogOnHint: 0
   blockingObstacle: {fileID: 705706012}
 --- !u!61 &953653087
 BoxCollider2D:
@@ -13157,6 +13523,7 @@ MonoBehaviour:
   requiredDogsLimit: 37
   dogLimitTxt: {fileID: 200544839}
   dogLimitBG: {fileID: 2099706000}
+  minSortingOrder: 199
 --- !u!1 &967551035 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: -4298460556387413983, guid: 27b376930f450894793e7e7a09446c71, type: 3}
@@ -13274,6 +13641,12 @@ MonoBehaviour:
   currentState: 0
   spriteNotFound: {fileID: 114750459598051039, guid: ba4654aa7987be64a830aed8931bdd98, type: 3}
   spriteFound: {fileID: 3196329921794785601, guid: ba4654aa7987be64a830aed8931bdd98, type: 3}
+  enablePopAnimation: 0
+  customFoundColor: {r: 0, g: 0, b: 0, a: 0}
+  hintEffectSprites: []
+  hintAnimationFPS: 10
+  hintEffectScale: 1
+  tintDogOnHint: 0
   blockingObstacle: {fileID: 1451948429}
 --- !u!61 &987047467
 BoxCollider2D:
@@ -13569,6 +13942,12 @@ MonoBehaviour:
   currentState: 0
   spriteNotFound: {fileID: 0}
   spriteFound: {fileID: -4628885686744075179, guid: 05578193b7dde324cb3adeb496f897ae, type: 3}
+  enablePopAnimation: 0
+  customFoundColor: {r: 0, g: 0, b: 0, a: 0}
+  hintEffectSprites: []
+  hintAnimationFPS: 10
+  hintEffectScale: 1
+  tintDogOnHint: 0
   blockingObstacle: {fileID: 0}
 --- !u!212 &1015718453
 SpriteRenderer:
@@ -13659,8 +14038,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 591fa4dc66166bf488c3f3e637b1bf70, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  FoundSpecialDogColor: {r: 1, g: 0, b: 0.80784315, a: 1}
   FoundDogColor: {r: 0.83921576, g: 0.50980395, b: 0.43921572, a: 1}
+  FoundSpecialDogColor: {r: 1, g: 0, b: 0.80784315, a: 1}
   HintDogColor: {r: 0, g: 0.5608423, b: 1, a: 1}
   ToggleRangeZoom: 10
   maxZoom: 14
@@ -13812,6 +14191,12 @@ MonoBehaviour:
   currentState: 0
   spriteNotFound: {fileID: 6112872540901786066, guid: eb22940a27092b54494c53ca667c0b24, type: 3}
   spriteFound: {fileID: -5452680674651196238, guid: eb22940a27092b54494c53ca667c0b24, type: 3}
+  enablePopAnimation: 0
+  customFoundColor: {r: 0, g: 0, b: 0, a: 0}
+  hintEffectSprites: []
+  hintAnimationFPS: 10
+  hintEffectScale: 1
+  tintDogOnHint: 0
   blockingObstacle: {fileID: 1940110942}
 --- !u!61 &1028345156
 BoxCollider2D:
@@ -13892,6 +14277,12 @@ MonoBehaviour:
   currentState: 0
   spriteNotFound: {fileID: -7748032914271404544, guid: eb22940a27092b54494c53ca667c0b24, type: 3}
   spriteFound: {fileID: 7249871482277361276, guid: eb22940a27092b54494c53ca667c0b24, type: 3}
+  enablePopAnimation: 0
+  customFoundColor: {r: 0, g: 0, b: 0, a: 0}
+  hintEffectSprites: []
+  hintAnimationFPS: 10
+  hintEffectScale: 1
+  tintDogOnHint: 0
   blockingObstacle: {fileID: 2081929386}
 --- !u!61 &1037161850
 BoxCollider2D:
@@ -14126,6 +14517,12 @@ MonoBehaviour:
   currentState: 0
   spriteNotFound: {fileID: 0}
   spriteFound: {fileID: 4446644338938862202, guid: 05578193b7dde324cb3adeb496f897ae, type: 3}
+  enablePopAnimation: 0
+  customFoundColor: {r: 0, g: 0, b: 0, a: 0}
+  hintEffectSprites: []
+  hintAnimationFPS: 10
+  hintEffectScale: 1
+  tintDogOnHint: 0
   blockingObstacle: {fileID: 0}
 --- !u!212 &1044400063
 SpriteRenderer:
@@ -14219,6 +14616,12 @@ MonoBehaviour:
   currentState: 0
   spriteNotFound: {fileID: -7539366817456679444, guid: 27b376930f450894793e7e7a09446c71, type: 3}
   spriteFound: {fileID: 8231003745261860652, guid: 27b376930f450894793e7e7a09446c71, type: 3}
+  enablePopAnimation: 0
+  customFoundColor: {r: 0, g: 0, b: 0, a: 0}
+  hintEffectSprites: []
+  hintAnimationFPS: 10
+  hintEffectScale: 1
+  tintDogOnHint: 0
   blockingObstacle: {fileID: 0}
 --- !u!61 &1045458061
 BoxCollider2D:
@@ -14446,6 +14849,12 @@ MonoBehaviour:
   currentState: 0
   spriteNotFound: {fileID: 0}
   spriteFound: {fileID: 5545097617761486903, guid: 05578193b7dde324cb3adeb496f897ae, type: 3}
+  enablePopAnimation: 0
+  customFoundColor: {r: 0, g: 0, b: 0, a: 0}
+  hintEffectSprites: []
+  hintAnimationFPS: 10
+  hintEffectScale: 1
+  tintDogOnHint: 0
   blockingObstacle: {fileID: 0}
 --- !u!212 &1055134253
 SpriteRenderer:
@@ -14919,6 +15328,12 @@ MonoBehaviour:
   currentState: 0
   spriteNotFound: {fileID: 0}
   spriteFound: {fileID: 8564108610111196899, guid: 05578193b7dde324cb3adeb496f897ae, type: 3}
+  enablePopAnimation: 0
+  customFoundColor: {r: 0, g: 0, b: 0, a: 0}
+  hintEffectSprites: []
+  hintAnimationFPS: 10
+  hintEffectScale: 1
+  tintDogOnHint: 0
   blockingObstacle: {fileID: 0}
 --- !u!212 &1098226011
 SpriteRenderer:
@@ -15078,6 +15493,12 @@ MonoBehaviour:
   currentState: 0
   spriteNotFound: {fileID: 8909498930381627291, guid: 27b376930f450894793e7e7a09446c71, type: 3}
   spriteFound: {fileID: -5919007174673364797, guid: 27b376930f450894793e7e7a09446c71, type: 3}
+  enablePopAnimation: 0
+  customFoundColor: {r: 0, g: 0, b: 0, a: 0}
+  hintEffectSprites: []
+  hintAnimationFPS: 10
+  hintEffectScale: 1
+  tintDogOnHint: 0
   blockingObstacle: {fileID: 0}
 --- !u!61 &1110714467
 BoxCollider2D:
@@ -15230,6 +15651,12 @@ MonoBehaviour:
   currentState: 0
   spriteNotFound: {fileID: -3146308387713135337, guid: eb22940a27092b54494c53ca667c0b24, type: 3}
   spriteFound: {fileID: 4435694655669967659, guid: eb22940a27092b54494c53ca667c0b24, type: 3}
+  enablePopAnimation: 0
+  customFoundColor: {r: 0, g: 0, b: 0, a: 0}
+  hintEffectSprites: []
+  hintAnimationFPS: 10
+  hintEffectScale: 1
+  tintDogOnHint: 0
   blockingObstacle: {fileID: 1709450825}
 --- !u!61 &1124848417
 BoxCollider2D:
@@ -15385,6 +15812,12 @@ MonoBehaviour:
   currentState: 0
   spriteNotFound: {fileID: 0}
   spriteFound: {fileID: 5983032470598853253, guid: 05578193b7dde324cb3adeb496f897ae, type: 3}
+  enablePopAnimation: 0
+  customFoundColor: {r: 0, g: 0, b: 0, a: 0}
+  hintEffectSprites: []
+  hintAnimationFPS: 10
+  hintEffectScale: 1
+  tintDogOnHint: 0
   blockingObstacle: {fileID: 0}
 --- !u!212 &1127917437
 SpriteRenderer:
@@ -15553,6 +15986,12 @@ MonoBehaviour:
   currentState: 0
   spriteNotFound: {fileID: 0}
   spriteFound: {fileID: 6609788313982020294, guid: 05578193b7dde324cb3adeb496f897ae, type: 3}
+  enablePopAnimation: 0
+  customFoundColor: {r: 0, g: 0, b: 0, a: 0}
+  hintEffectSprites: []
+  hintAnimationFPS: 10
+  hintEffectScale: 1
+  tintDogOnHint: 0
   blockingObstacle: {fileID: 0}
 --- !u!212 &1144665785
 SpriteRenderer:
@@ -15677,6 +16116,12 @@ MonoBehaviour:
   currentState: 0
   spriteNotFound: {fileID: -9042049710638501660, guid: eb22940a27092b54494c53ca667c0b24, type: 3}
   spriteFound: {fileID: -3357784680492846877, guid: eb22940a27092b54494c53ca667c0b24, type: 3}
+  enablePopAnimation: 0
+  customFoundColor: {r: 0, g: 0, b: 0, a: 0}
+  hintEffectSprites: []
+  hintAnimationFPS: 10
+  hintEffectScale: 1
+  tintDogOnHint: 0
   blockingObstacle: {fileID: 557619554}
 --- !u!61 &1165681141
 BoxCollider2D:
@@ -15823,6 +16268,12 @@ MonoBehaviour:
   currentState: 0
   spriteNotFound: {fileID: -5617949822362014022, guid: 27b376930f450894793e7e7a09446c71, type: 3}
   spriteFound: {fileID: 3287398371298506502, guid: 27b376930f450894793e7e7a09446c71, type: 3}
+  enablePopAnimation: 0
+  customFoundColor: {r: 0, g: 0, b: 0, a: 0}
+  hintEffectSprites: []
+  hintAnimationFPS: 10
+  hintEffectScale: 1
+  tintDogOnHint: 0
   blockingObstacle: {fileID: 0}
 --- !u!61 &1171781438
 BoxCollider2D:
@@ -15959,6 +16410,12 @@ MonoBehaviour:
   currentState: 0
   spriteNotFound: {fileID: -7624204493812922497, guid: eb22940a27092b54494c53ca667c0b24, type: 3}
   spriteFound: {fileID: -7027326436874324853, guid: eb22940a27092b54494c53ca667c0b24, type: 3}
+  enablePopAnimation: 0
+  customFoundColor: {r: 0, g: 0, b: 0, a: 0}
+  hintEffectSprites: []
+  hintAnimationFPS: 10
+  hintEffectScale: 1
+  tintDogOnHint: 0
   blockingObstacle: {fileID: 196649066}
 --- !u!61 &1207163415
 BoxCollider2D:
@@ -16114,6 +16571,12 @@ MonoBehaviour:
   currentState: 0
   spriteNotFound: {fileID: 0}
   spriteFound: {fileID: 7995229652505530145, guid: 05578193b7dde324cb3adeb496f897ae, type: 3}
+  enablePopAnimation: 0
+  customFoundColor: {r: 0, g: 0, b: 0, a: 0}
+  hintEffectSprites: []
+  hintAnimationFPS: 10
+  hintEffectScale: 1
+  tintDogOnHint: 0
   blockingObstacle: {fileID: 0}
 --- !u!212 &1225833111
 SpriteRenderer:
@@ -16191,8 +16654,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 591fa4dc66166bf488c3f3e637b1bf70, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SceneHandle
-  FoundSpecialDogColor: {r: 1, g: 0, b: 0.80784315, a: 1}
   FoundDogColor: {r: 0.8392157, g: 0.50980395, b: 0.4392157, a: 1}
+  FoundSpecialDogColor: {r: 1, g: 0, b: 0.80784315, a: 1}
   HintDogColor: {r: 0, g: 0.56078434, b: 1, a: 1}
   ToggleRangeZoom: 12
   maxZoom: 14
@@ -16506,6 +16969,12 @@ MonoBehaviour:
   currentState: 0
   spriteNotFound: {fileID: 0}
   spriteFound: {fileID: 5860233172556616182, guid: 05578193b7dde324cb3adeb496f897ae, type: 3}
+  enablePopAnimation: 0
+  customFoundColor: {r: 0, g: 0, b: 0, a: 0}
+  hintEffectSprites: []
+  hintAnimationFPS: 10
+  hintEffectScale: 1
+  tintDogOnHint: 0
   blockingObstacle: {fileID: 0}
 --- !u!212 &1236698989
 SpriteRenderer:
@@ -16753,6 +17222,12 @@ MonoBehaviour:
   currentState: 0
   spriteNotFound: {fileID: 0}
   spriteFound: {fileID: 4492601590611685446, guid: 05578193b7dde324cb3adeb496f897ae, type: 3}
+  enablePopAnimation: 0
+  customFoundColor: {r: 0, g: 0, b: 0, a: 0}
+  hintEffectSprites: []
+  hintAnimationFPS: 10
+  hintEffectScale: 1
+  tintDogOnHint: 0
   blockingObstacle: {fileID: 0}
 --- !u!212 &1251469360
 SpriteRenderer:
@@ -16851,6 +17326,12 @@ MonoBehaviour:
   currentState: 0
   spriteNotFound: {fileID: 5284293075120402375, guid: 27b376930f450894793e7e7a09446c71, type: 3}
   spriteFound: {fileID: 2382302695771836076, guid: 27b376930f450894793e7e7a09446c71, type: 3}
+  enablePopAnimation: 0
+  customFoundColor: {r: 0, g: 0, b: 0, a: 0}
+  hintEffectSprites: []
+  hintAnimationFPS: 10
+  hintEffectScale: 1
+  tintDogOnHint: 0
   blockingObstacle: {fileID: 0}
 --- !u!61 &1254785241
 BoxCollider2D:
@@ -17084,6 +17565,12 @@ MonoBehaviour:
   currentState: 0
   spriteNotFound: {fileID: 0}
   spriteFound: {fileID: -8982412379635226856, guid: 05578193b7dde324cb3adeb496f897ae, type: 3}
+  enablePopAnimation: 0
+  customFoundColor: {r: 0, g: 0, b: 0, a: 0}
+  hintEffectSprites: []
+  hintAnimationFPS: 10
+  hintEffectScale: 1
+  tintDogOnHint: 0
   blockingObstacle: {fileID: 0}
 --- !u!212 &1298820023
 SpriteRenderer:
@@ -17172,6 +17659,12 @@ MonoBehaviour:
   currentState: 0
   spriteNotFound: {fileID: 751756816722597092, guid: ba4654aa7987be64a830aed8931bdd98, type: 3}
   spriteFound: {fileID: 954730367935670145, guid: ba4654aa7987be64a830aed8931bdd98, type: 3}
+  enablePopAnimation: 0
+  customFoundColor: {r: 0, g: 0, b: 0, a: 0}
+  hintEffectSprites: []
+  hintAnimationFPS: 10
+  hintEffectScale: 1
+  tintDogOnHint: 0
   blockingObstacle: {fileID: 1786499384}
 --- !u!61 &1301029615
 BoxCollider2D:
@@ -17318,6 +17811,12 @@ MonoBehaviour:
   currentState: 0
   spriteNotFound: {fileID: 573424417311165772, guid: 27b376930f450894793e7e7a09446c71, type: 3}
   spriteFound: {fileID: 8561465368076337714, guid: 27b376930f450894793e7e7a09446c71, type: 3}
+  enablePopAnimation: 0
+  customFoundColor: {r: 0, g: 0, b: 0, a: 0}
+  hintEffectSprites: []
+  hintAnimationFPS: 10
+  hintEffectScale: 1
+  tintDogOnHint: 0
   blockingObstacle: {fileID: 0}
 --- !u!61 &1315228022
 BoxCollider2D:
@@ -17429,6 +17928,12 @@ MonoBehaviour:
   currentState: 0
   spriteNotFound: {fileID: 8063767938447731163, guid: 27b376930f450894793e7e7a09446c71, type: 3}
   spriteFound: {fileID: 856161635965688040, guid: 27b376930f450894793e7e7a09446c71, type: 3}
+  enablePopAnimation: 0
+  customFoundColor: {r: 0, g: 0, b: 0, a: 0}
+  hintEffectSprites: []
+  hintAnimationFPS: 10
+  hintEffectScale: 1
+  tintDogOnHint: 0
   blockingObstacle: {fileID: 0}
 --- !u!61 &1354116188
 BoxCollider2D:
@@ -17609,6 +18114,12 @@ MonoBehaviour:
   currentState: 0
   spriteNotFound: {fileID: 247337718648851325, guid: ba4654aa7987be64a830aed8931bdd98, type: 3}
   spriteFound: {fileID: 6949525459560097462, guid: ba4654aa7987be64a830aed8931bdd98, type: 3}
+  enablePopAnimation: 0
+  customFoundColor: {r: 0, g: 0, b: 0, a: 0}
+  hintEffectSprites: []
+  hintAnimationFPS: 10
+  hintEffectScale: 1
+  tintDogOnHint: 0
   blockingObstacle: {fileID: 1951559824}
 --- !u!61 &1405708457
 BoxCollider2D:
@@ -17842,6 +18353,12 @@ MonoBehaviour:
   currentState: 0
   spriteNotFound: {fileID: 0}
   spriteFound: {fileID: 5983032470598853253, guid: 05578193b7dde324cb3adeb496f897ae, type: 3}
+  enablePopAnimation: 0
+  customFoundColor: {r: 0, g: 0, b: 0, a: 0}
+  hintEffectSprites: []
+  hintAnimationFPS: 10
+  hintEffectScale: 1
+  tintDogOnHint: 0
   blockingObstacle: {fileID: 0}
 --- !u!212 &1408609036
 SpriteRenderer:
@@ -18010,6 +18527,12 @@ MonoBehaviour:
   currentState: 0
   spriteNotFound: {fileID: 0}
   spriteFound: {fileID: 4624824777459256127, guid: 05578193b7dde324cb3adeb496f897ae, type: 3}
+  enablePopAnimation: 0
+  customFoundColor: {r: 0, g: 0, b: 0, a: 0}
+  hintEffectSprites: []
+  hintAnimationFPS: 10
+  hintEffectScale: 1
+  tintDogOnHint: 0
   blockingObstacle: {fileID: 0}
 --- !u!212 &1417469396
 SpriteRenderer:
@@ -18103,6 +18626,12 @@ MonoBehaviour:
   currentState: 0
   spriteNotFound: {fileID: -1211959370141042016, guid: eb22940a27092b54494c53ca667c0b24, type: 3}
   spriteFound: {fileID: 9183923154130247768, guid: eb22940a27092b54494c53ca667c0b24, type: 3}
+  enablePopAnimation: 0
+  customFoundColor: {r: 0, g: 0, b: 0, a: 0}
+  hintEffectSprites: []
+  hintAnimationFPS: 10
+  hintEffectScale: 1
+  tintDogOnHint: 0
   blockingObstacle: {fileID: 307120831}
 --- !u!61 &1418707431
 BoxCollider2D:
@@ -18211,6 +18740,12 @@ MonoBehaviour:
   currentState: 0
   spriteNotFound: {fileID: -8754855906553573110, guid: 27b376930f450894793e7e7a09446c71, type: 3}
   spriteFound: {fileID: -5530214606810736873, guid: 27b376930f450894793e7e7a09446c71, type: 3}
+  enablePopAnimation: 0
+  customFoundColor: {r: 0, g: 0, b: 0, a: 0}
+  hintEffectSprites: []
+  hintAnimationFPS: 10
+  hintEffectScale: 1
+  tintDogOnHint: 0
   blockingObstacle: {fileID: 0}
 --- !u!61 &1452742781
 BoxCollider2D:
@@ -18288,8 +18823,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 591fa4dc66166bf488c3f3e637b1bf70, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  FoundSpecialDogColor: {r: 1, g: 0, b: 0.80784315, a: 1}
   FoundDogColor: {r: 0.83921576, g: 0.50980395, b: 0.43921572, a: 1}
+  FoundSpecialDogColor: {r: 1, g: 0, b: 0.80784315, a: 1}
   HintDogColor: {r: 0, g: 0.5608423, b: 1, a: 1}
   ToggleRangeZoom: 12
   maxZoom: 14
@@ -18441,6 +18976,12 @@ MonoBehaviour:
   currentState: 0
   spriteNotFound: {fileID: 5195056638103399802, guid: eb22940a27092b54494c53ca667c0b24, type: 3}
   spriteFound: {fileID: 6685074809605266110, guid: eb22940a27092b54494c53ca667c0b24, type: 3}
+  enablePopAnimation: 0
+  customFoundColor: {r: 0, g: 0, b: 0, a: 0}
+  hintEffectSprites: []
+  hintAnimationFPS: 10
+  hintEffectScale: 1
+  tintDogOnHint: 0
   blockingObstacle: {fileID: 254991128}
 --- !u!61 &1464630724
 BoxCollider2D:
@@ -18593,8 +19134,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 591fa4dc66166bf488c3f3e637b1bf70, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  FoundSpecialDogColor: {r: 1, g: 0.17254902, b: 0.8392157, a: 1}
   FoundDogColor: {r: 0.48867923, g: 0.87458163, b: 1, a: 1}
+  FoundSpecialDogColor: {r: 1, g: 0.17254902, b: 0.8392157, a: 1}
   HintDogColor: {r: 0, g: 0.5608423, b: 1, a: 1}
   ToggleRangeZoom: 12
   maxZoom: 13
@@ -18731,6 +19272,12 @@ MonoBehaviour:
   currentState: 0
   spriteNotFound: {fileID: -1349621813766268850, guid: ba4654aa7987be64a830aed8931bdd98, type: 3}
   spriteFound: {fileID: -555563859336126925, guid: ba4654aa7987be64a830aed8931bdd98, type: 3}
+  enablePopAnimation: 0
+  customFoundColor: {r: 0, g: 0, b: 0, a: 0}
+  hintEffectSprites: []
+  hintAnimationFPS: 10
+  hintEffectScale: 1
+  tintDogOnHint: 0
   blockingObstacle: {fileID: 1722008583}
 --- !u!61 &1470130278
 BoxCollider2D:
@@ -18979,6 +19526,12 @@ MonoBehaviour:
   currentState: 0
   spriteNotFound: {fileID: -5705154347773373667, guid: 27b376930f450894793e7e7a09446c71, type: 3}
   spriteFound: {fileID: -3862095930470716248, guid: 27b376930f450894793e7e7a09446c71, type: 3}
+  enablePopAnimation: 0
+  customFoundColor: {r: 0, g: 0, b: 0, a: 0}
+  hintEffectSprites: []
+  hintAnimationFPS: 10
+  hintEffectScale: 1
+  tintDogOnHint: 0
   blockingObstacle: {fileID: 0}
 --- !u!61 &1491185017
 BoxCollider2D:
@@ -19059,6 +19612,12 @@ MonoBehaviour:
   currentState: 0
   spriteNotFound: {fileID: 2898473314839841651, guid: eb22940a27092b54494c53ca667c0b24, type: 3}
   spriteFound: {fileID: 5983635154993714753, guid: eb22940a27092b54494c53ca667c0b24, type: 3}
+  enablePopAnimation: 0
+  customFoundColor: {r: 0, g: 0, b: 0, a: 0}
+  hintEffectSprites: []
+  hintAnimationFPS: 10
+  hintEffectScale: 1
+  tintDogOnHint: 0
   blockingObstacle: {fileID: 121035389}
 --- !u!61 &1496952142
 BoxCollider2D:
@@ -19214,6 +19773,12 @@ MonoBehaviour:
   currentState: 0
   spriteNotFound: {fileID: 0}
   spriteFound: {fileID: -8982412379635226856, guid: 05578193b7dde324cb3adeb496f897ae, type: 3}
+  enablePopAnimation: 0
+  customFoundColor: {r: 0, g: 0, b: 0, a: 0}
+  hintEffectSprites: []
+  hintAnimationFPS: 10
+  hintEffectScale: 1
+  tintDogOnHint: 0
   blockingObstacle: {fileID: 0}
 --- !u!212 &1501568889
 SpriteRenderer:
@@ -19480,6 +20045,12 @@ MonoBehaviour:
   currentState: 0
   spriteNotFound: {fileID: 2456476503737601106, guid: 27b376930f450894793e7e7a09446c71, type: 3}
   spriteFound: {fileID: -225258027075560178, guid: 27b376930f450894793e7e7a09446c71, type: 3}
+  enablePopAnimation: 0
+  customFoundColor: {r: 0, g: 0, b: 0, a: 0}
+  hintEffectSprites: []
+  hintAnimationFPS: 10
+  hintEffectScale: 1
+  tintDogOnHint: 0
   blockingObstacle: {fileID: 0}
 --- !u!61 &1520063505
 BoxCollider2D:
@@ -19560,6 +20131,12 @@ MonoBehaviour:
   currentState: 0
   spriteNotFound: {fileID: -3833689038925049157, guid: 27b376930f450894793e7e7a09446c71, type: 3}
   spriteFound: {fileID: -5410466237691165701, guid: 27b376930f450894793e7e7a09446c71, type: 3}
+  enablePopAnimation: 0
+  customFoundColor: {r: 0, g: 0, b: 0, a: 0}
+  hintEffectSprites: []
+  hintAnimationFPS: 10
+  hintEffectScale: 1
+  tintDogOnHint: 0
   blockingObstacle: {fileID: 0}
 --- !u!61 &1520112974
 BoxCollider2D:
@@ -19635,6 +20212,12 @@ MonoBehaviour:
   currentState: 0
   spriteNotFound: {fileID: 8931984438502841487, guid: ba4654aa7987be64a830aed8931bdd98, type: 3}
   spriteFound: {fileID: -947279086870883113, guid: ba4654aa7987be64a830aed8931bdd98, type: 3}
+  enablePopAnimation: 0
+  customFoundColor: {r: 0, g: 0, b: 0, a: 0}
+  hintEffectSprites: []
+  hintAnimationFPS: 10
+  hintEffectScale: 1
+  tintDogOnHint: 0
   blockingObstacle: {fileID: 73898484}
 --- !u!61 &1529106166
 BoxCollider2D:
@@ -19970,6 +20553,12 @@ MonoBehaviour:
   currentState: 0
   spriteNotFound: {fileID: -4834014934482788238, guid: ba4654aa7987be64a830aed8931bdd98, type: 3}
   spriteFound: {fileID: -3116439813479186432, guid: ba4654aa7987be64a830aed8931bdd98, type: 3}
+  enablePopAnimation: 0
+  customFoundColor: {r: 0, g: 0, b: 0, a: 0}
+  hintEffectSprites: []
+  hintAnimationFPS: 10
+  hintEffectScale: 1
+  tintDogOnHint: 0
   blockingObstacle: {fileID: 792935692}
 --- !u!61 &1542674285
 BoxCollider2D:
@@ -20191,6 +20780,12 @@ MonoBehaviour:
   currentState: 0
   spriteNotFound: {fileID: 0}
   spriteFound: {fileID: 6609788313982020294, guid: 05578193b7dde324cb3adeb496f897ae, type: 3}
+  enablePopAnimation: 0
+  customFoundColor: {r: 0, g: 0, b: 0, a: 0}
+  hintEffectSprites: []
+  hintAnimationFPS: 10
+  hintEffectScale: 1
+  tintDogOnHint: 0
   blockingObstacle: {fileID: 0}
 --- !u!212 &1545996592
 SpriteRenderer:
@@ -20284,6 +20879,12 @@ MonoBehaviour:
   currentState: 0
   spriteNotFound: {fileID: -8613418938552171548, guid: 27b376930f450894793e7e7a09446c71, type: 3}
   spriteFound: {fileID: 3286809798241486776, guid: 27b376930f450894793e7e7a09446c71, type: 3}
+  enablePopAnimation: 0
+  customFoundColor: {r: 0, g: 0, b: 0, a: 0}
+  hintEffectSprites: []
+  hintAnimationFPS: 10
+  hintEffectScale: 1
+  tintDogOnHint: 0
   blockingObstacle: {fileID: 0}
 --- !u!61 &1553697136
 BoxCollider2D:
@@ -20364,6 +20965,12 @@ MonoBehaviour:
   currentState: 0
   spriteNotFound: {fileID: -7408266140567897117, guid: 27b376930f450894793e7e7a09446c71, type: 3}
   spriteFound: {fileID: -7428107096580734068, guid: 27b376930f450894793e7e7a09446c71, type: 3}
+  enablePopAnimation: 0
+  customFoundColor: {r: 0, g: 0, b: 0, a: 0}
+  hintEffectSprites: []
+  hintAnimationFPS: 10
+  hintEffectScale: 1
+  tintDogOnHint: 0
   blockingObstacle: {fileID: 0}
 --- !u!61 &1562092384
 BoxCollider2D:
@@ -20519,6 +21126,12 @@ MonoBehaviour:
   currentState: 0
   spriteNotFound: {fileID: 0}
   spriteFound: {fileID: 4624824777459256127, guid: 05578193b7dde324cb3adeb496f897ae, type: 3}
+  enablePopAnimation: 0
+  customFoundColor: {r: 0, g: 0, b: 0, a: 0}
+  hintEffectSprites: []
+  hintAnimationFPS: 10
+  hintEffectScale: 1
+  tintDogOnHint: 0
   blockingObstacle: {fileID: 0}
 --- !u!212 &1577544104
 SpriteRenderer:
@@ -20776,6 +21389,12 @@ MonoBehaviour:
   currentState: 0
   spriteNotFound: {fileID: 0}
   spriteFound: {fileID: 5860233172556616182, guid: 05578193b7dde324cb3adeb496f897ae, type: 3}
+  enablePopAnimation: 0
+  customFoundColor: {r: 0, g: 0, b: 0, a: 0}
+  hintEffectSprites: []
+  hintAnimationFPS: 10
+  hintEffectScale: 1
+  tintDogOnHint: 0
   blockingObstacle: {fileID: 0}
 --- !u!212 &1579657908
 SpriteRenderer:
@@ -21017,8 +21636,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 591fa4dc66166bf488c3f3e637b1bf70, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SceneHandle
-  FoundSpecialDogColor: {r: 1, g: 0.17254902, b: 0.8392157, a: 1}
   FoundDogColor: {r: 0.8392157, g: 0.50980395, b: 0.4392157, a: 1}
+  FoundSpecialDogColor: {r: 1, g: 0.17254902, b: 0.8392157, a: 1}
   HintDogColor: {r: 0, g: 0.56078434, b: 1, a: 1}
   ToggleRangeZoom: 12
   maxZoom: 14
@@ -21094,6 +21713,12 @@ MonoBehaviour:
   currentState: 0
   spriteNotFound: {fileID: -4725939843226024298, guid: 27b376930f450894793e7e7a09446c71, type: 3}
   spriteFound: {fileID: -7638811223754532456, guid: 27b376930f450894793e7e7a09446c71, type: 3}
+  enablePopAnimation: 0
+  customFoundColor: {r: 0, g: 0, b: 0, a: 0}
+  hintEffectSprites: []
+  hintAnimationFPS: 10
+  hintEffectScale: 1
+  tintDogOnHint: 0
   blockingObstacle: {fileID: 0}
 --- !u!61 &1608862720
 BoxCollider2D:
@@ -21356,6 +21981,12 @@ MonoBehaviour:
   currentState: 0
   spriteNotFound: {fileID: 0}
   spriteFound: {fileID: 9092724901187916124, guid: 05578193b7dde324cb3adeb496f897ae, type: 3}
+  enablePopAnimation: 0
+  customFoundColor: {r: 0, g: 0, b: 0, a: 0}
+  hintEffectSprites: []
+  hintAnimationFPS: 10
+  hintEffectScale: 1
+  tintDogOnHint: 0
   blockingObstacle: {fileID: 0}
 --- !u!61 &1632100284
 BoxCollider2D:
@@ -21495,6 +22126,12 @@ MonoBehaviour:
   currentState: 0
   spriteNotFound: {fileID: 852074913360030866, guid: 27b376930f450894793e7e7a09446c71, type: 3}
   spriteFound: {fileID: 1086318983105075450, guid: 27b376930f450894793e7e7a09446c71, type: 3}
+  enablePopAnimation: 0
+  customFoundColor: {r: 0, g: 0, b: 0, a: 0}
+  hintEffectSprites: []
+  hintAnimationFPS: 10
+  hintEffectScale: 1
+  tintDogOnHint: 0
   blockingObstacle: {fileID: 0}
 --- !u!61 &1636706581
 BoxCollider2D:
@@ -21575,6 +22212,12 @@ MonoBehaviour:
   currentState: 0
   spriteNotFound: {fileID: 2625288349989019935, guid: 27b376930f450894793e7e7a09446c71, type: 3}
   spriteFound: {fileID: 5837764777680953293, guid: 27b376930f450894793e7e7a09446c71, type: 3}
+  enablePopAnimation: 0
+  customFoundColor: {r: 0, g: 0, b: 0, a: 0}
+  hintEffectSprites: []
+  hintAnimationFPS: 10
+  hintEffectScale: 1
+  tintDogOnHint: 0
   blockingObstacle: {fileID: 0}
 --- !u!61 &1640357034
 BoxCollider2D:
@@ -21741,6 +22384,12 @@ MonoBehaviour:
   currentState: 0
   spriteNotFound: {fileID: 2530346072563665873, guid: 27b376930f450894793e7e7a09446c71, type: 3}
   spriteFound: {fileID: 517280415389286750, guid: 27b376930f450894793e7e7a09446c71, type: 3}
+  enablePopAnimation: 0
+  customFoundColor: {r: 0, g: 0, b: 0, a: 0}
+  hintEffectSprites: []
+  hintAnimationFPS: 10
+  hintEffectScale: 1
+  tintDogOnHint: 0
   blockingObstacle: {fileID: 10506327}
 --- !u!61 &1689180684
 BoxCollider2D:
@@ -21962,6 +22611,12 @@ MonoBehaviour:
   currentState: 0
   spriteNotFound: {fileID: 0}
   spriteFound: {fileID: 3614313825107864397, guid: 05578193b7dde324cb3adeb496f897ae, type: 3}
+  enablePopAnimation: 0
+  customFoundColor: {r: 0, g: 0, b: 0, a: 0}
+  hintEffectSprites: []
+  hintAnimationFPS: 10
+  hintEffectScale: 1
+  tintDogOnHint: 0
   blockingObstacle: {fileID: 0}
 --- !u!212 &1693333602
 SpriteRenderer:
@@ -22130,6 +22785,12 @@ MonoBehaviour:
   currentState: 0
   spriteNotFound: {fileID: 0}
   spriteFound: {fileID: 5547023240547996727, guid: 05578193b7dde324cb3adeb496f897ae, type: 3}
+  enablePopAnimation: 0
+  customFoundColor: {r: 0, g: 0, b: 0, a: 0}
+  hintEffectSprites: []
+  hintAnimationFPS: 10
+  hintEffectScale: 1
+  tintDogOnHint: 0
   blockingObstacle: {fileID: 0}
 --- !u!212 &1698057514
 SpriteRenderer:
@@ -22302,6 +22963,12 @@ MonoBehaviour:
   currentState: 0
   spriteNotFound: {fileID: -5197280387469651957, guid: 27b376930f450894793e7e7a09446c71, type: 3}
   spriteFound: {fileID: -5288002444477158068, guid: 27b376930f450894793e7e7a09446c71, type: 3}
+  enablePopAnimation: 0
+  customFoundColor: {r: 0, g: 0, b: 0, a: 0}
+  hintEffectSprites: []
+  hintAnimationFPS: 10
+  hintEffectScale: 1
+  tintDogOnHint: 0
   blockingObstacle: {fileID: 967551037}
 --- !u!61 &1709747935
 BoxCollider2D:
@@ -22377,6 +23044,12 @@ MonoBehaviour:
   currentState: 0
   spriteNotFound: {fileID: 6548369042894768001, guid: ba4654aa7987be64a830aed8931bdd98, type: 3}
   spriteFound: {fileID: 4117518097125492792, guid: ba4654aa7987be64a830aed8931bdd98, type: 3}
+  enablePopAnimation: 0
+  customFoundColor: {r: 0, g: 0, b: 0, a: 0}
+  hintEffectSprites: []
+  hintAnimationFPS: 10
+  hintEffectScale: 1
+  tintDogOnHint: 0
   blockingObstacle: {fileID: 1828994547}
 --- !u!61 &1713599617
 BoxCollider2D:
@@ -22623,6 +23296,12 @@ MonoBehaviour:
   currentState: 0
   spriteNotFound: {fileID: -3430704624804874696, guid: eb22940a27092b54494c53ca667c0b24, type: 3}
   spriteFound: {fileID: -3430704624804874696, guid: eb22940a27092b54494c53ca667c0b24, type: 3}
+  enablePopAnimation: 0
+  customFoundColor: {r: 0, g: 0, b: 0, a: 0}
+  hintEffectSprites: []
+  hintAnimationFPS: 10
+  hintEffectScale: 1
+  tintDogOnHint: 0
   blockingObstacle: {fileID: 0}
 --- !u!61 &1744749650
 BoxCollider2D:
@@ -22703,6 +23382,12 @@ MonoBehaviour:
   currentState: 0
   spriteNotFound: {fileID: 1448041240168439789, guid: 27b376930f450894793e7e7a09446c71, type: 3}
   spriteFound: {fileID: 1675841762249924513, guid: 27b376930f450894793e7e7a09446c71, type: 3}
+  enablePopAnimation: 0
+  customFoundColor: {r: 0, g: 0, b: 0, a: 0}
+  hintEffectSprites: []
+  hintAnimationFPS: 10
+  hintEffectScale: 1
+  tintDogOnHint: 0
   blockingObstacle: {fileID: 0}
 --- !u!61 &1767324315
 BoxCollider2D:
@@ -22916,6 +23601,12 @@ MonoBehaviour:
   currentState: 0
   spriteNotFound: {fileID: 2029791057703875734, guid: ba4654aa7987be64a830aed8931bdd98, type: 3}
   spriteFound: {fileID: 579323079489212913, guid: ba4654aa7987be64a830aed8931bdd98, type: 3}
+  enablePopAnimation: 0
+  customFoundColor: {r: 0, g: 0, b: 0, a: 0}
+  hintEffectSprites: []
+  hintAnimationFPS: 10
+  hintEffectScale: 1
+  tintDogOnHint: 0
   blockingObstacle: {fileID: 1951559816}
 --- !u!61 &1813147079
 BoxCollider2D:
@@ -23071,6 +23762,12 @@ MonoBehaviour:
   currentState: 0
   spriteNotFound: {fileID: 0}
   spriteFound: {fileID: 8736018432633246442, guid: 05578193b7dde324cb3adeb496f897ae, type: 3}
+  enablePopAnimation: 0
+  customFoundColor: {r: 0, g: 0, b: 0, a: 0}
+  hintEffectSprites: []
+  hintAnimationFPS: 10
+  hintEffectScale: 1
+  tintDogOnHint: 0
   blockingObstacle: {fileID: 0}
 --- !u!212 &1815978993
 SpriteRenderer:
@@ -24585,6 +25282,12 @@ MonoBehaviour:
   currentState: 0
   spriteNotFound: {fileID: 0}
   spriteFound: {fileID: 1813253789698761303, guid: 05578193b7dde324cb3adeb496f897ae, type: 3}
+  enablePopAnimation: 0
+  customFoundColor: {r: 0, g: 0, b: 0, a: 0}
+  hintEffectSprites: []
+  hintAnimationFPS: 10
+  hintEffectScale: 1
+  tintDogOnHint: 0
   blockingObstacle: {fileID: 0}
 --- !u!212 &1870102786
 SpriteRenderer:
@@ -24752,6 +25455,12 @@ MonoBehaviour:
   currentState: 0
   spriteNotFound: {fileID: -1078763797093948302, guid: ba4654aa7987be64a830aed8931bdd98, type: 3}
   spriteFound: {fileID: 554393258518907823, guid: ba4654aa7987be64a830aed8931bdd98, type: 3}
+  enablePopAnimation: 0
+  customFoundColor: {r: 0, g: 0, b: 0, a: 0}
+  hintEffectSprites: []
+  hintAnimationFPS: 10
+  hintEffectScale: 1
+  tintDogOnHint: 0
   blockingObstacle: {fileID: 880466820}
 --- !u!61 &1891216301
 BoxCollider2D:
@@ -24907,6 +25616,12 @@ MonoBehaviour:
   currentState: 0
   spriteNotFound: {fileID: 0}
   spriteFound: {fileID: 6609788313982020294, guid: 05578193b7dde324cb3adeb496f897ae, type: 3}
+  enablePopAnimation: 0
+  customFoundColor: {r: 0, g: 0, b: 0, a: 0}
+  hintEffectSprites: []
+  hintAnimationFPS: 10
+  hintEffectScale: 1
+  tintDogOnHint: 0
   blockingObstacle: {fileID: 0}
 --- !u!212 &1898682294
 SpriteRenderer:
@@ -25357,6 +26072,12 @@ MonoBehaviour:
   currentState: 0
   spriteNotFound: {fileID: -3892768544239125854, guid: ba4654aa7987be64a830aed8931bdd98, type: 3}
   spriteFound: {fileID: 8808416986352957221, guid: ba4654aa7987be64a830aed8931bdd98, type: 3}
+  enablePopAnimation: 0
+  customFoundColor: {r: 0, g: 0, b: 0, a: 0}
+  hintEffectSprites: []
+  hintAnimationFPS: 10
+  hintEffectScale: 1
+  tintDogOnHint: 0
   blockingObstacle: {fileID: 1111948005}
 --- !u!61 &1908560057
 BoxCollider2D:
@@ -26393,6 +27114,12 @@ MonoBehaviour:
   currentState: 0
   spriteNotFound: {fileID: -2621902226282426947, guid: eb22940a27092b54494c53ca667c0b24, type: 3}
   spriteFound: {fileID: 3706945752337001607, guid: eb22940a27092b54494c53ca667c0b24, type: 3}
+  enablePopAnimation: 0
+  customFoundColor: {r: 0, g: 0, b: 0, a: 0}
+  hintEffectSprites: []
+  hintAnimationFPS: 10
+  hintEffectScale: 1
+  tintDogOnHint: 0
   blockingObstacle: {fileID: 1095209340}
 --- !u!61 &1930674735
 BoxCollider2D:
@@ -26473,6 +27200,12 @@ MonoBehaviour:
   currentState: 0
   spriteNotFound: {fileID: 4100778906703548, guid: 27b376930f450894793e7e7a09446c71, type: 3}
   spriteFound: {fileID: 382268346683808053, guid: 27b376930f450894793e7e7a09446c71, type: 3}
+  enablePopAnimation: 0
+  customFoundColor: {r: 0, g: 0, b: 0, a: 0}
+  hintEffectSprites: []
+  hintAnimationFPS: 10
+  hintEffectScale: 1
+  tintDogOnHint: 0
   blockingObstacle: {fileID: 0}
 --- !u!61 &1937493980
 BoxCollider2D:
@@ -26630,6 +27363,12 @@ MonoBehaviour:
   currentState: 0
   spriteNotFound: {fileID: 3368090871835989822, guid: eb22940a27092b54494c53ca667c0b24, type: 3}
   spriteFound: {fileID: -4918701647498185443, guid: eb22940a27092b54494c53ca667c0b24, type: 3}
+  enablePopAnimation: 0
+  customFoundColor: {r: 0, g: 0, b: 0, a: 0}
+  hintEffectSprites: []
+  hintAnimationFPS: 10
+  hintEffectScale: 1
+  tintDogOnHint: 0
   blockingObstacle: {fileID: 408266692}
 --- !u!61 &1950012300
 BoxCollider2D:
@@ -27911,6 +28650,12 @@ MonoBehaviour:
   currentState: 0
   spriteNotFound: {fileID: 0}
   spriteFound: {fileID: 9092724901187916124, guid: 05578193b7dde324cb3adeb496f897ae, type: 3}
+  enablePopAnimation: 0
+  customFoundColor: {r: 0, g: 0, b: 0, a: 0}
+  hintEffectSprites: []
+  hintAnimationFPS: 10
+  hintEffectScale: 1
+  tintDogOnHint: 0
   blockingObstacle: {fileID: 0}
 --- !u!61 &1965585632
 BoxCollider2D:
@@ -28125,6 +28870,12 @@ MonoBehaviour:
   currentState: 0
   spriteNotFound: {fileID: 0}
   spriteFound: {fileID: 4446644338938862202, guid: 05578193b7dde324cb3adeb496f897ae, type: 3}
+  enablePopAnimation: 0
+  customFoundColor: {r: 0, g: 0, b: 0, a: 0}
+  hintEffectSprites: []
+  hintAnimationFPS: 10
+  hintEffectScale: 1
+  tintDogOnHint: 0
   blockingObstacle: {fileID: 0}
 --- !u!212 &1983201964
 SpriteRenderer:
@@ -28506,6 +29257,12 @@ MonoBehaviour:
   currentState: 0
   spriteNotFound: {fileID: 0}
   spriteFound: {fileID: 1813253789698761303, guid: 05578193b7dde324cb3adeb496f897ae, type: 3}
+  enablePopAnimation: 0
+  customFoundColor: {r: 0, g: 0, b: 0, a: 0}
+  hintEffectSprites: []
+  hintAnimationFPS: 10
+  hintEffectScale: 1
+  tintDogOnHint: 0
   blockingObstacle: {fileID: 0}
 --- !u!212 &2023422547
 SpriteRenderer:
@@ -28767,6 +29524,12 @@ MonoBehaviour:
   currentState: 0
   spriteNotFound: {fileID: 1524064153092532321, guid: 27b376930f450894793e7e7a09446c71, type: 3}
   spriteFound: {fileID: -5622129466337581832, guid: 27b376930f450894793e7e7a09446c71, type: 3}
+  enablePopAnimation: 0
+  customFoundColor: {r: 0, g: 0, b: 0, a: 0}
+  hintEffectSprites: []
+  hintAnimationFPS: 10
+  hintEffectScale: 1
+  tintDogOnHint: 0
   blockingObstacle: {fileID: 0}
 --- !u!61 &2030127638
 BoxCollider2D:
@@ -28847,6 +29610,12 @@ MonoBehaviour:
   currentState: 0
   spriteNotFound: {fileID: -3027924658137380533, guid: 27b376930f450894793e7e7a09446c71, type: 3}
   spriteFound: {fileID: -6813893786468207045, guid: 27b376930f450894793e7e7a09446c71, type: 3}
+  enablePopAnimation: 0
+  customFoundColor: {r: 0, g: 0, b: 0, a: 0}
+  hintEffectSprites: []
+  hintAnimationFPS: 10
+  hintEffectScale: 1
+  tintDogOnHint: 0
   blockingObstacle: {fileID: 0}
 --- !u!61 &2035377336
 BoxCollider2D:
@@ -29002,6 +29771,12 @@ MonoBehaviour:
   currentState: 0
   spriteNotFound: {fileID: 0}
   spriteFound: {fileID: 8564108610111196899, guid: 05578193b7dde324cb3adeb496f897ae, type: 3}
+  enablePopAnimation: 0
+  customFoundColor: {r: 0, g: 0, b: 0, a: 0}
+  hintEffectSprites: []
+  hintAnimationFPS: 10
+  hintEffectScale: 1
+  tintDogOnHint: 0
   blockingObstacle: {fileID: 0}
 --- !u!212 &2081586763
 SpriteRenderer:
@@ -29247,6 +30022,12 @@ MonoBehaviour:
   currentState: 0
   spriteNotFound: {fileID: 0}
   spriteFound: {fileID: 3167767427910718639, guid: 05578193b7dde324cb3adeb496f897ae, type: 3}
+  enablePopAnimation: 0
+  customFoundColor: {r: 0, g: 0, b: 0, a: 0}
+  hintEffectSprites: []
+  hintAnimationFPS: 10
+  hintEffectScale: 1
+  tintDogOnHint: 0
   blockingObstacle: {fileID: 0}
 --- !u!212 &2086396253
 SpriteRenderer:
@@ -29415,6 +30196,12 @@ MonoBehaviour:
   currentState: 0
   spriteNotFound: {fileID: 0}
   spriteFound: {fileID: 1673982259906140871, guid: 05578193b7dde324cb3adeb496f897ae, type: 3}
+  enablePopAnimation: 0
+  customFoundColor: {r: 0, g: 0, b: 0, a: 0}
+  hintEffectSprites: []
+  hintAnimationFPS: 10
+  hintEffectScale: 1
+  tintDogOnHint: 0
   blockingObstacle: {fileID: 0}
 --- !u!212 &2089519832
 SpriteRenderer:
@@ -30051,6 +30838,12 @@ MonoBehaviour:
   currentState: 0
   spriteNotFound: {fileID: -7888503569350272974, guid: eb22940a27092b54494c53ca667c0b24, type: 3}
   spriteFound: {fileID: -5266496387362422202, guid: eb22940a27092b54494c53ca667c0b24, type: 3}
+  enablePopAnimation: 0
+  customFoundColor: {r: 0, g: 0, b: 0, a: 0}
+  hintEffectSprites: []
+  hintAnimationFPS: 10
+  hintEffectScale: 1
+  tintDogOnHint: 0
   blockingObstacle: {fileID: 948342947}
 --- !u!61 &2126356519
 BoxCollider2D:
@@ -30131,6 +30924,12 @@ MonoBehaviour:
   currentState: 0
   spriteNotFound: {fileID: -8586723087883461380, guid: 27b376930f450894793e7e7a09446c71, type: 3}
   spriteFound: {fileID: 2085301440359741848, guid: 27b376930f450894793e7e7a09446c71, type: 3}
+  enablePopAnimation: 0
+  customFoundColor: {r: 0, g: 0, b: 0, a: 0}
+  hintEffectSprites: []
+  hintAnimationFPS: 10
+  hintEffectScale: 1
+  tintDogOnHint: 0
   blockingObstacle: {fileID: 0}
 --- !u!61 &2136133809
 BoxCollider2D:
@@ -30242,6 +31041,12 @@ MonoBehaviour:
   currentState: 0
   spriteNotFound: {fileID: 5565324942183149401, guid: 27b376930f450894793e7e7a09446c71, type: 3}
   spriteFound: {fileID: 2840342276638187787, guid: 27b376930f450894793e7e7a09446c71, type: 3}
+  enablePopAnimation: 0
+  customFoundColor: {r: 0, g: 0, b: 0, a: 0}
+  hintEffectSprites: []
+  hintAnimationFPS: 10
+  hintEffectScale: 1
+  tintDogOnHint: 0
   blockingObstacle: {fileID: 221589024}
 --- !u!61 &2141951358
 BoxCollider2D:
