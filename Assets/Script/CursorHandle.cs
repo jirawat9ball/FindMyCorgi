@@ -108,13 +108,29 @@ public class CursorHandle : MonoBehaviour
 
             if (selectedTexture != null)
             {
-                Cursor.SetCursor(selectedTexture, hotspot, cursorMode);
+                // 🌟 ป้องกันข้อจำกัดของ Windows Hardware Cursor:
+                // ใน CursorMode.Auto หากขนาดภาพเกินขนาดที่ OS/GPU รองรับ (เช่น สูงเกิน 128px หรือไซส์ Large)
+                // OS จะปฏิเสธภาพเคอร์เซอร์ขนาดใหญ่ ทำให้ไซส์ Large ไม่ติด
+                // จึงสลับมาใช้ CursorMode.ForceSoftware สำหรับไซส์ Large หรือภาพขนาดใหญ่ เพื่อให้แสดงผลได้แน่นอน 100%
+                CursorMode modeToUse = cursorMode;
+                if (currentSize == CursorSize.Large || selectedTexture.width > 64 || selectedTexture.height > 64)
+                {
+                    modeToUse = CursorMode.ForceSoftware;
+                }
+
+                Cursor.SetCursor(selectedTexture, hotspot, modeToUse);
             }
         }
         else
         {
             // 🌟 เซฟตี้: ถ้าไอเทมดันส่ง Array มาแค่รูปเดียว ให้บังคับใช้รูปแรกเลย เกมจะได้ไม่แครช
-            Cursor.SetCursor(activeCursorTextures[0], hotspot, cursorMode);
+            Texture2D fallback = activeCursorTextures[0];
+            CursorMode fallbackMode = cursorMode;
+            if (fallback != null && (fallback.width > 64 || fallback.height > 64))
+            {
+                fallbackMode = CursorMode.ForceSoftware;
+            }
+            Cursor.SetCursor(fallback, hotspot, fallbackMode);
         }
     }
 }
