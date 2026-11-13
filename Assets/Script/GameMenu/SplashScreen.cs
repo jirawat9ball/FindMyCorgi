@@ -224,7 +224,7 @@ public class SplashScreen : MonoBehaviour
                     videoPlayer.gameObject.SetActive(false);
                 }
                 Debug.Log("เข้าสู่หน้า Main Menu!");
-            });
+            }, true);
         }
         else
         {

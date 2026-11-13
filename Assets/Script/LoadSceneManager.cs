@@ -14,15 +14,29 @@ public class LoadSceneManager : MonoBehaviour
             Instance = this;
             DontDestroyOnLoad(this);
 
-            if (Panel != null)
-            {
-                Panel.overrideSorting = true;
-                Panel.sortingOrder = 9999;
-            }
+            SetupCanvasScaler();
         }
         else
         {
             Destroy(gameObject);
+        }
+    }
+
+    private void SetupCanvasScaler()
+    {
+        if (Panel != null)
+        {
+            Panel.overrideSorting = true;
+            Panel.sortingOrder = 9999;
+
+            UnityEngine.UI.CanvasScaler scaler = Panel.GetComponent<UnityEngine.UI.CanvasScaler>();
+            if (scaler != null)
+            {
+                scaler.uiScaleMode = UnityEngine.UI.CanvasScaler.ScaleMode.ScaleWithScreenSize;
+                scaler.referenceResolution = new Vector2(3840f, 2160f);
+                scaler.screenMatchMode = UnityEngine.UI.CanvasScaler.ScreenMatchMode.MatchWidthOrHeight;
+                scaler.matchWidthOrHeight = 1f;
+            }
         }
     }
 
@@ -204,11 +218,14 @@ public class LoadSceneManager : MonoBehaviour
 
     }
 
-    IEnumerator LoadUI(AsyncOperation asyncLoad)
+    IEnumerator LoadUI(AsyncOperation asyncLoad = null)
     {
-        while (!asyncLoad.isDone)
+        if (asyncLoad != null)
         {
-            yield return null;
+            while (!asyncLoad.isDone)
+            {
+                yield return null;
+            }
         }
 
         // 1. ดึงตำแหน่ง X ของจุดเริ่มต้น และ จุดสิ้นสุด เอาไว้คำนวณระยะทาง
@@ -397,34 +414,74 @@ public class LoadSceneManager : MonoBehaviour
 
     public void PlayLocalTransition(System.Action onMidpointComplete)
     {
+        PlayLocalTransition(onMidpointComplete, false);
+    }
+
+    public void PlayLocalTransition(System.Action onMidpointComplete, bool showAirplaneLoading)
+    {
         if (!isReady) return;
-        StartCoroutine(LocalTransitionRoutine(onMidpointComplete));
+        StartCoroutine(LocalTransitionRoutine(onMidpointComplete, showAirplaneLoading));
     }
 
     public IEnumerator LocalTransitionRoutine(System.Action onMidpointComplete)
     {
+        return LocalTransitionRoutine(onMidpointComplete, false);
+    }
+
+    public IEnumerator LocalTransitionRoutine(System.Action onMidpointComplete, bool showAirplaneLoading)
+    {
         isReady = false;
+        SetupCanvasScaler();
         if (Panel != null)
         {
-            Panel.overrideSorting = true;
-            Panel.sortingOrder = 9999;
             Panel.gameObject.SetActive(true);
         }
       
         if (canvasGroup != null) canvasGroup.gameObject.SetActive(false);
 
-        // 2. เลื่อนภาพเข้ามา "บังหน้าจอ" (จากนอกจอ -> กลางจอ)
-        yield return StartCoroutine(AnimateImage(offScreenX, 0, slideInDuration));
+        float offX = 6000f;
 
-        // 3. 🌟 จังหวะที่ภาพบังมิดจอแล้ว: สั่งให้ทำงานตามที่แนบมา (เช่น วาร์ปผู้เล่น, ย้ายกล้อง)
+        // 1. เลื่อนภาพเข้ามา "บังหน้าจอ" (จากนอกจอ -> กลางจอ)
+        yield return StartCoroutine(AnimateImage(offX, 0, slideInDuration));
+
+        // 2. 🌟 จังหวะที่ภาพบังมิดจอแล้ว: สั่งให้ทำงานตามที่แนบมา (เช่น ปิด SplashUI, เปิด PanelCamp)
         onMidpointComplete?.Invoke();
 
-        // รอให้เกมตั้งหลักสักนิดเผื่อกล้องขยับ (ปรับเลขได้ตามต้องการ)
-        yield return new WaitForSeconds(1f);
+        if (showAirplaneLoading)
+        {
+            // เปิดหน้าจอ Loading ที่มีเส้นประและเครื่องบิน
+            if (canvasGroup != null) canvasGroup.gameObject.SetActive(true);
+            if (progressBar != null) progressBar.value = 0;
+            ResetPlanePosition();
 
-        // 4. เลื่อนภาพ "ออกไปจากจอ" (จากกลางจอ -> ทะลุไปอีกฝั่ง หรือกลับไปที่เดิม)
-        // ถ้าอยากให้ภาพไหลทะลุไปอีกด้าน ให้ใส่เครื่องหมายลบ (เช่น -offScreenX)
-        yield return StartCoroutine(AnimateImage(0, -offScreenX, slideInDuration));
+            Coroutine textAnim = StartCoroutine(AnimateLoadingText());
+
+            // เลื่อนม่านดำออกไปทางซ้าย เผยให้เห็นฉากโหลด (เครื่องบิน + เส้นประ)
+            yield return StartCoroutine(AnimateImage(0, -offX, slideInDuration));
+
+            // เล่นอนิเมชันเครื่องบินบินตามเส้นประ (spline) และเติมเส้นประจนครบ 100%
+            yield return StartCoroutine(LoadUI(null));
+
+            if (textAnim != null) StopCoroutine(textAnim);
+
+            // เลื่อนม่านดำกลับเข้ามาบังจอ
+            yield return StartCoroutine(AnimateImage(offX, 0, slideInDuration));
+
+            // ปิดหน้าจอ Loading
+            if (canvasGroup != null) canvasGroup.gameObject.SetActive(false);
+
+            // เลื่อนม่านดำออกไปทางซ้าย เผยให้เห็นหน้าเมนู / แคมป์
+            yield return StartCoroutine(AnimateImage(0, -offX, slideInDuration));
+        }
+        else
+        {
+            // รอให้เกมตั้งหลักสักนิดเผื่อกล้องขยับ (ปรับเลขได้ตามต้องการ)
+            yield return new WaitForSeconds(1f);
+
+            // เลื่อนภาพ "ออกไปจากจอ"
+            yield return StartCoroutine(AnimateImage(0, -offX, slideInDuration));
+        }
+
         if (Panel != null) Panel.gameObject.SetActive(false);
 
         isReady = true;
