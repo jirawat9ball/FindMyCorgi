@@ -23,6 +23,12 @@ public class SplashScreen : MonoBehaviour
         if (SplashUI != null) SplashUI.SetActive(true);
         if (videoPlayer != null) videoPlayer.gameObject.SetActive(false);
 
+        // ปิด PanelCamp ของ UIManager ไว้ก่อน เพื่อให้แสดงหน้า Splash UI
+        if (UIManager.Instance != null && UIManager.Instance.PanelCamp != null)
+        {
+            UIManager.Instance.PanelCamp.SetActive(false);
+        }
+
         if (enableCutscene && videoPlayer != null)
         {
             videoPlayer.renderMode = UnityEngine.Video.VideoRenderMode.CameraNearPlane;
@@ -203,16 +209,36 @@ public class SplashScreen : MonoBehaviour
             SoundManager.Instance.PauseBGSound(false);
         }
 
-        LoadSceneManager.Instance.PlayLocalTransition(() =>
+        if (LoadSceneManager.Instance != null)
+        {
+            LoadSceneManager.Instance.PlayLocalTransition(() =>
+            {
+                if (SplashUI != null) SplashUI.SetActive(false);
+                if (UIManager.Instance != null && UIManager.Instance.PanelCamp != null)
+                {
+                    UIManager.Instance.PanelCamp.SetActive(true);
+                }
+                if (videoPlayer != null)
+                {
+                    videoPlayer.Stop();
+                    videoPlayer.gameObject.SetActive(false);
+                }
+                Debug.Log("เข้าสู่หน้า Main Menu!");
+            });
+        }
+        else
         {
             if (SplashUI != null) SplashUI.SetActive(false);
+            if (UIManager.Instance != null && UIManager.Instance.PanelCamp != null)
+            {
+                UIManager.Instance.PanelCamp.SetActive(true);
+            }
             if (videoPlayer != null)
             {
                 videoPlayer.Stop();
                 videoPlayer.gameObject.SetActive(false);
             }
-            Debug.Log("เข้าสู่หน้า Main Menu!");
-        });
+        }
     }
 
     private void OnDestroy()

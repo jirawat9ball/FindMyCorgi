@@ -13,6 +13,12 @@ public class LoadSceneManager : MonoBehaviour
         {
             Instance = this;
             DontDestroyOnLoad(this);
+
+            if (Panel != null)
+            {
+                Panel.overrideSorting = true;
+                Panel.sortingOrder = 9999;
+            }
         }
         else
         {
@@ -398,7 +404,12 @@ public class LoadSceneManager : MonoBehaviour
     public IEnumerator LocalTransitionRoutine(System.Action onMidpointComplete)
     {
         isReady = false;
-        Panel.gameObject.SetActive(true);
+        if (Panel != null)
+        {
+            Panel.overrideSorting = true;
+            Panel.sortingOrder = 9999;
+            Panel.gameObject.SetActive(true);
+        }
       
         if (canvasGroup != null) canvasGroup.gameObject.SetActive(false);
 
@@ -413,9 +424,8 @@ public class LoadSceneManager : MonoBehaviour
 
         // 4. เลื่อนภาพ "ออกไปจากจอ" (จากกลางจอ -> ทะลุไปอีกฝั่ง หรือกลับไปที่เดิม)
         // ถ้าอยากให้ภาพไหลทะลุไปอีกด้าน ให้ใส่เครื่องหมายลบ (เช่น -offScreenX)
-        yield return StartCoroutine(AnimateImage(0, onScreenX, slideInDuration));
-        Panel.gameObject.SetActive(false);
-       
+        yield return StartCoroutine(AnimateImage(0, -offScreenX, slideInDuration));
+        if (Panel != null) Panel.gameObject.SetActive(false);
 
         isReady = true;
     }

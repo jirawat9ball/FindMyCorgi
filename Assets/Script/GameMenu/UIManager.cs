@@ -43,7 +43,9 @@ public class UIManager : MonoBehaviour
 
         if (currentSceneName == "Stage Select") 
         {
-            if (PanelCamp != null) PanelCamp.SetActive(true);
+            // ถ้ามี SplashScreen ในฉาก ให้รอให้ SplashScreen เป็นตัวสั่งเปิด PanelCamp หลังจาก transition
+            bool hasSplash = Object.FindObjectOfType<SplashScreen>() != null;
+            if (PanelCamp != null) PanelCamp.SetActive(!hasSplash);
             if (GameMenu != null) GameMenu.SetActive(false);
         }
         else
