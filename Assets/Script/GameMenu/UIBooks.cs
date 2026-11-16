@@ -16,17 +16,27 @@ public class UIBooks : MonoBehaviour
     [Header("Travel")]
     public Image TabImageTravel;
     public GameObject TravelPanal;
+
+    private SlotItem currentSelectedSlot;
+
     private void OnEnable()
     {
         SetUpSlots();
         ToggleTab(true);
     }
+
+    private void OnDisable()
+    {
+        ClearSelection();
+    }
+
     public void OnClickTap(int i)
     {
         bool isTabItem = (i == 0);
         ToggleTab(isTabItem);
         ItemsPanal.SetActive(isTabItem);
         TravelPanal.SetActive(!isTabItem);
+        ClearSelection();
     }
 
     private void ToggleTab(bool isTabItem)
@@ -37,6 +47,8 @@ public class UIBooks : MonoBehaviour
 
     private void SetUpSlots()
     {
+        ClearSelection();
+
         List<KeyItem> AllItems = Gamemanager.Instance.Collectable;
         List<KeyItem> ListItems = new List<KeyItem>();
         List<KeyItem> Liststons = new List<KeyItem>();
@@ -73,7 +85,33 @@ public class UIBooks : MonoBehaviour
         }
     }
 
-    public void ShowInfomation(KeyItem keyItem) {
+    public void SelectSlot(SlotItem slot)
+    {
+        if (currentSelectedSlot != null && currentSelectedSlot != slot)
+        {
+            currentSelectedSlot.SetSelected(false);
+        }
+        currentSelectedSlot = slot;
+        if (currentSelectedSlot != null)
+        {
+            currentSelectedSlot.SetSelected(true);
+        }
+    }
+
+    public void ClearSelection()
+    {
+        if (currentSelectedSlot != null)
+        {
+            currentSelectedSlot.SetSelected(false);
+            currentSelectedSlot = null;
+        }
+    }
+
+    public void ShowInfomation(KeyItem keyItem, SlotItem slot = null) {
+        if (slot != null)
+        {
+            SelectSlot(slot);
+        }
         if (ImageInfomation != null && ImageInfomation.transform.parent != null)
         {
             ImageInfomation.transform.parent.gameObject.SetActive(true);

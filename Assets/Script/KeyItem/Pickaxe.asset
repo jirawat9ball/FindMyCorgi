@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   KeyName: Pickaxe
   KeyInfomation: it's a Pickaxe
-  Image: {fileID: 8959118705387878318, guid: 30fe8e7b3f70e0d49bee8800bc99f0a2, type: 3}
+  Image: {fileID: 2869219483690122356, guid: d90b78359dca9f04ebd63423b1ba4be4, type: 3}
   Cursericon:
   - {fileID: 2800000, guid: f3cc4a4e5bf69b848b46583445058a86, type: 3}
   - {fileID: 2800000, guid: f8a90a3772ab333408a6f4417a9a87fe, type: 3}

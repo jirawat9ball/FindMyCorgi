@@ -8,35 +8,56 @@ public class SlotItem : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
     public Image BG;
     public Button button;
     public bool setUp;
+    public bool isSelected;
     KeyItem keyItem;
     UIBooks uIInventory;
 
     void Start() {
-        button.onClick.AddListener(OnClickSlot);
+        if (button != null)
+        {
+            button.onClick.AddListener(OnClickSlot);
+        }
     }
 
     void OnClickSlot() {
-        uIInventory.ShowInfomation(keyItem);
+        if (uIInventory != null && keyItem != null)
+        {
+            uIInventory.ShowInfomation(keyItem, this);
+        }
     }
-    public void SetUpSlot(KeyItem _keyItem,UIBooks _uIInventory) {
+
+    public void SetUpSlot(KeyItem _keyItem, UIBooks _uIInventory) {
         setUp = true;
+        isSelected = false;
         button.interactable = true;
         keyItem = _keyItem;
         itemImage.enabled = true;
         itemImage.sprite = keyItem.Image;
         uIInventory = _uIInventory;
+        if (BG != null) BG.enabled = false;
+    }
+
+    public void SetSelected(bool selected)
+    {
+        isSelected = selected;
+        if (BG != null)
+        {
+            BG.enabled = isSelected;
+        }
     }
 
     public void ClearSlot() {
         setUp = false;
+        isSelected = false;
         button.interactable = false;
         keyItem = null;
         itemImage.enabled = false;
-        BG.enabled = false;
+        if (BG != null) BG.enabled = false;
     }
+
     public void OnPointerEnter(PointerEventData eventData)
     {
-        if (setUp)
+        if (setUp && BG != null)
         { 
             BG.enabled = true; 
         }
@@ -44,6 +65,9 @@ public class SlotItem : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
 
     public void OnPointerExit(PointerEventData eventData)
     {
-        BG.enabled = false;
+        if (BG != null)
+        {
+            BG.enabled = isSelected;
+        }
     }
 }
