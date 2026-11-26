@@ -12,7 +12,7 @@ public class SceneHandle : MonoBehaviour
     public Color FoundSpecialDogColor = new Color32(255, 0, 206, 255);
 
     [Tooltip("สีไฮไลท์หมาตอนกดใช้ Snack คำใบ้ (Hint Dog)")]
-    public Color HintDogColor = new Color32(0, 143, 255, 255);
+    public Color HintDogColor = new Color32(93, 251, 168, 255);
 
     [Header("Canera set")]
     public float ToggleRangeZoom = 14f;

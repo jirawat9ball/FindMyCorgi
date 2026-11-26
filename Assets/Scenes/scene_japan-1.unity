@@ -1322,7 +1322,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   FoundDogColor: {r: 0.83921576, g: 0.50980395, b: 0.43921572, a: 1}
-  HintDogColor: {r: 0, g: 0.5608423, b: 1, a: 1}
+  HintDogColor: {r: 0.3647059, g: 0.9843137, b: 0.65882355, a: 1}
   sceneObject: {fileID: 11400000, guid: 2c1dd9c05db700c4ba4fbc73bee83ad9, type: 2}
   lostDogs: []
   foundDogs: []
@@ -4303,7 +4303,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   FoundDogColor: {r: 0.83921576, g: 0.50980395, b: 0.43921572, a: 1}
-  HintDogColor: {r: 0, g: 0.5608423, b: 1, a: 1}
+  HintDogColor: {r: 0.3647059, g: 0.9843137, b: 0.65882355, a: 1}
   sceneObject: {fileID: 11400000, guid: 3be00f757e95a6c4c9fb17976c03f78b, type: 2}
   lostDogs: []
   foundDogs: []
@@ -8457,7 +8457,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   FoundDogColor: {r: 0.83921576, g: 0.50980395, b: 0.43921572, a: 1}
-  HintDogColor: {r: 0, g: 0.5608423, b: 1, a: 1}
+  HintDogColor: {r: 0.3647059, g: 0.9843137, b: 0.65882355, a: 1}
   sceneObject: {fileID: 11400000, guid: f6005a21b5a9a334ea69a869f2aec031, type: 2}
   lostDogs: []
   foundDogs: []

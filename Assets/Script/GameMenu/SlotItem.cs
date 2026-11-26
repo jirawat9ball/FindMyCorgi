@@ -2,7 +2,7 @@ using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
-public class SlotItem : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
+public class SlotItem : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler, IPointerClickHandler
 {
     public Image itemImage;
     public Image BG;
@@ -15,11 +15,17 @@ public class SlotItem : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
     void Start() {
         if (button != null)
         {
+            button.onClick.RemoveListener(OnClickSlot);
             button.onClick.AddListener(OnClickSlot);
         }
     }
 
-    void OnClickSlot() {
+    public void OnPointerClick(PointerEventData eventData)
+    {
+        OnClickSlot();
+    }
+
+    public void OnClickSlot() {
         if (uIInventory != null && keyItem != null)
         {
             uIInventory.ShowInfomation(keyItem, this);

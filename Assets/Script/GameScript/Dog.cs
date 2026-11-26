@@ -145,7 +145,7 @@ public class Dog : Interaction
                 {
                     spriteRenderer.enabled = true;
                     if (spriteFound != null) spriteRenderer.sprite = spriteFound;
-                    Color hintColor = (sceneHandle != null) ? sceneHandle.HintDogColor : new Color32(0, 143, 255, 255);
+                    Color hintColor = (sceneHandle != null) ? sceneHandle.HintDogColor : new Color32(93, 251, 168, 255);
                     spriteRenderer.color = tintDogOnHint ? hintColor : Color.white;
                     spriteRenderer.sortingOrder = originalSortingOrder; // คืนค่า Order ปกติ
                 }
@@ -340,6 +340,12 @@ public class Dog : Interaction
         float baseRingSize = 1.72f;
         float finalWorldScale = targetEffectSize / baseRingSize;
         float parentScale = transform.lossyScale.x != 0 ? Mathf.Abs(transform.lossyScale.x) : 1f;
+
+        Color hintColor = (sceneHandle != null) ? sceneHandle.HintDogColor : new Color32(93, 251, 168, 255);
+        if (hintEffectRenderer != null)
+        {
+            hintEffectRenderer.color = hintColor;
+        }
 
         hintEffectObject.transform.localScale = Vector3.one * (finalWorldScale / parentScale);
         hintCircleEffect.Play(sprites, hintAnimationFPS);

@@ -9,10 +9,19 @@ public class ButtonLoadScene : MonoBehaviour
     private void Start()
     {
         button = GetComponent<Button>();
-        button.onClick.AddListener(() => {
-            Gamemanager.Instance.sceneObject = sceneObject;
-            Gamemanager.Instance.AddSceneGame(sceneObject.Zone);
-            Debug.Log($"[ButtonLoadScene] °¥ªÿË¡‚À≈¥©“°: {sceneObject.SceneName} „π‚´π: {sceneObject.Zone}");
-        });
+        if (button != null)
+        {
+            button.onClick.AddListener(() => {
+                if (sceneObject == null)
+                {
+                    Debug.LogError("[ButtonLoadScene] sceneObject is null on " + gameObject.name);
+                    return;
+                }
+                Gamemanager.Instance.sceneObject = sceneObject;
+                string sceneToLoad = !string.IsNullOrEmpty(sceneObject.Zone) ? sceneObject.Zone : sceneObject.SceneName;
+                Gamemanager.Instance.AddSceneGame(sceneToLoad);
+                Debug.Log($"[ButtonLoadScene] ‡πÇ‡∏´‡∏•‡∏î‡∏â‡∏≤‡∏Å: {sceneObject.SceneName} ‡πÇ‡∏ã‡∏ô: {sceneObject.Zone} (‡∏ã‡∏µ‡∏ô: {sceneToLoad})");
+            });
+        }
     }
 }

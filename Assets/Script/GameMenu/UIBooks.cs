@@ -81,8 +81,16 @@ public class UIBooks : MonoBehaviour
 
         if (ImageInfomation != null && ImageInfomation.transform.parent != null)
         {
-            ImageInfomation.transform.parent.gameObject.SetActive(false);
+            ImageInfomation.transform.parent.gameObject.SetActive(true);
         }
+        SetDetailViewsActive(false);
+    }
+
+    public void SetDetailViewsActive(bool active)
+    {
+        if (ImageInfomation != null) ImageInfomation.gameObject.SetActive(active);
+        if (textInfomation != null) textInfomation.gameObject.SetActive(active);
+        if (textItemName != null) textItemName.gameObject.SetActive(active);
     }
 
     public void SelectSlot(SlotItem slot)
@@ -105,6 +113,7 @@ public class UIBooks : MonoBehaviour
             currentSelectedSlot.SetSelected(false);
             currentSelectedSlot = null;
         }
+        SetDetailViewsActive(false);
     }
 
     public void ShowInfomation(KeyItem keyItem, SlotItem slot = null) {
@@ -116,6 +125,7 @@ public class UIBooks : MonoBehaviour
         {
             ImageInfomation.transform.parent.gameObject.SetActive(true);
         }
+        SetDetailViewsActive(true);
         ImageInfomation.sprite = keyItem.Image;
         textInfomation.text = keyItem.KeyInfomation;
         textItemName.text = keyItem.KeyName;

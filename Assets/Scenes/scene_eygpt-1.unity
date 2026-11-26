@@ -3228,7 +3228,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   FoundDogColor: {r: 0.83921576, g: 0.50980395, b: 0.43921572, a: 1}
-  HintDogColor: {r: 0, g: 0.5608423, b: 1, a: 1}
+  HintDogColor: {r: 0.3647059, g: 0.9843137, b: 0.65882355, a: 1}
   sceneObject: {fileID: 11400000, guid: d9a26ea17bac36d4abdd99711ace9e57, type: 2}
   lostDogs: []
   foundDogs: []

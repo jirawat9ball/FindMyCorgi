@@ -453,7 +453,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 253, y: 263}
+  m_SizeDelta: {x: 225, y: 225}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &5008545116258623287
 CanvasRenderer:
@@ -1182,6 +1182,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   rotationSpeed: 30
   invertRotation: 1
+  enableBlink: 1
+  blinkSpeed: 3.5
+  minAlpha: 0.35
+  maxAlpha: 1
 --- !u!1 &324052216849382194
 GameObject:
   m_ObjectHideFlags: 0
@@ -1367,7 +1371,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 0, y: 5.5}
-  m_SizeDelta: {x: 199, y: 204}
+  m_SizeDelta: {x: 175, y: 175}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &3171705770342373603
 CanvasRenderer:
@@ -1582,7 +1586,7 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
   m_AnchoredPosition: {x: 732.25, y: -483.2}
-  m_SizeDelta: {x: 285, y: 293}
+  m_SizeDelta: {x: 260.9, y: 257}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &8333328287351869907
 CanvasRenderer:
@@ -1638,6 +1642,7 @@ MonoBehaviour:
   BG: {fileID: 7443073064314433646}
   button: {fileID: 5199206800886430819}
   setUp: 0
+  isSelected: 0
 --- !u!114 &5199206800886430819
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1681,7 +1686,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 7443073064314433646}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 1093034922178767175}
+        m_TargetAssemblyTypeName: SlotItem, Assembly-CSharp
+        m_MethodName: OnClickSlot
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!1 &556092948435374124
 GameObject:
   m_ObjectHideFlags: 0
@@ -2029,7 +2046,7 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
   m_AnchoredPosition: {x: 100, y: -107.5}
-  m_SizeDelta: {x: 231, y: 234}
+  m_SizeDelta: {x: 200, y: 215}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &2367877914154038854
 CanvasRenderer:
@@ -2085,6 +2102,7 @@ MonoBehaviour:
   BG: {fileID: 5929930016259710014}
   button: {fileID: 3909084441103488643}
   setUp: 0
+  isSelected: 0
 --- !u!114 &3909084441103488643
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2128,7 +2146,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 5929930016259710014}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 4731813308393525143}
+        m_TargetAssemblyTypeName: SlotItem, Assembly-CSharp
+        m_MethodName: OnClickSlot
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!1 &696407407892148052
 GameObject:
   m_ObjectHideFlags: 0
@@ -2618,6 +2648,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ScalePingPong
   speed: 5
   scaleAmount: 0.2
+  enableBlink: 0
+  blinkSpeed: 3.5
+  minAlpha: 0.35
+  maxAlpha: 1
+  useUnscaledTime: 1
 --- !u!1 &810325536873774545
 GameObject:
   m_ObjectHideFlags: 0
@@ -3148,7 +3183,7 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
   m_AnchoredPosition: {x: 1033.1499, y: -1192.6}
-  m_SizeDelta: {x: 285, y: 293}
+  m_SizeDelta: {x: 260.9, y: 257}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &2272137201482648509
 CanvasRenderer:
@@ -3204,6 +3239,7 @@ MonoBehaviour:
   BG: {fileID: 4735541299483430409}
   button: {fileID: 1381635320294055146}
   setUp: 0
+  isSelected: 0
 --- !u!114 &1381635320294055146
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3247,7 +3283,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 4735541299483430409}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 1384543327348120618}
+        m_TargetAssemblyTypeName: SlotItem, Assembly-CSharp
+        m_MethodName: OnClickSlot
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!1 &958260944050522842
 GameObject:
   m_ObjectHideFlags: 0
@@ -3999,6 +4047,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ScalePingPong
   speed: 5
   scaleAmount: 0.2
+  enableBlink: 0
+  blinkSpeed: 3.5
+  minAlpha: 0.35
+  maxAlpha: 1
+  useUnscaledTime: 1
 --- !u!1 &1209991494621618470
 GameObject:
   m_ObjectHideFlags: 0
@@ -4619,7 +4672,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 0.5, y: 5.5}
-  m_SizeDelta: {x: 199, y: 204}
+  m_SizeDelta: {x: 175, y: 175}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &5214658035211906271
 CanvasRenderer:
@@ -5108,7 +5161,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 253, y: 263}
+  m_SizeDelta: {x: 225, y: 225}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &3985263419736728609
 CanvasRenderer:
@@ -6158,7 +6211,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 253, y: 263}
+  m_SizeDelta: {x: 225, y: 225}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &5665807596260517360
 CanvasRenderer:
@@ -6234,7 +6287,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 253, y: 263}
+  m_SizeDelta: {x: 225, y: 225}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &5002145672186109935
 CanvasRenderer:
@@ -6922,7 +6975,7 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
   m_AnchoredPosition: {x: 130.45, y: -128.5}
-  m_SizeDelta: {x: 285, y: 293}
+  m_SizeDelta: {x: 260.9, y: 257}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &8453240102551849956
 CanvasRenderer:
@@ -6978,6 +7031,7 @@ MonoBehaviour:
   BG: {fileID: 2941822299813052618}
   button: {fileID: 2341774000234126238}
   setUp: 0
+  isSelected: 0
 --- !u!114 &2341774000234126238
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -7021,7 +7075,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 2941822299813052618}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 2225785405406565275}
+        m_TargetAssemblyTypeName: SlotItem, Assembly-CSharp
+        m_MethodName: OnClickSlot
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!1 &1991932087701458987
 GameObject:
   m_ObjectHideFlags: 0
@@ -8041,7 +8107,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 253, y: 263}
+  m_SizeDelta: {x: 225, y: 225}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &7756923849575015791
 CanvasRenderer:
@@ -8647,7 +8713,7 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
   m_AnchoredPosition: {x: 431.34998, y: -483.2}
-  m_SizeDelta: {x: 285, y: 293}
+  m_SizeDelta: {x: 260.9, y: 257}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &2099355732817430434
 CanvasRenderer:
@@ -8703,6 +8769,7 @@ MonoBehaviour:
   BG: {fileID: 6768474001247619529}
   button: {fileID: 9080895694943471117}
   setUp: 0
+  isSelected: 0
 --- !u!114 &9080895694943471117
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -8746,7 +8813,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 6768474001247619529}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 5566339606227201075}
+        m_TargetAssemblyTypeName: SlotItem, Assembly-CSharp
+        m_MethodName: OnClickSlot
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!1 &2280739418383784905
 GameObject:
   m_ObjectHideFlags: 0
@@ -9097,7 +9176,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 253, y: 263}
+  m_SizeDelta: {x: 225, y: 225}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &7172434745194410292
 CanvasRenderer:
@@ -9789,7 +9868,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 1246.95, y: -832}
+  m_AnchoredPosition: {x: 1259, y: -850}
   m_SizeDelta: {x: 1173, y: 1695.8}
   m_Pivot: {x: 1, y: 0.5}
 --- !u!222 &9037016989214673424
@@ -9820,10 +9899,10 @@ MonoBehaviour:
   m_ChildAlignment: 0
   m_StartCorner: 0
   m_StartAxis: 0
-  m_CellSize: {x: 285, y: 293}
-  m_Spacing: {x: 15.9, y: 61.7}
-  m_Constraint: 0
-  m_ConstraintCount: 2
+  m_CellSize: {x: 260.9, y: 257}
+  m_Spacing: {x: 40, y: 97.7}
+  m_Constraint: 1
+  m_ConstraintCount: 4
 --- !u!1 &2503545911216914264
 GameObject:
   m_ObjectHideFlags: 0
@@ -10895,7 +10974,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 253, y: 263}
+  m_SizeDelta: {x: 225, y: 225}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &4294754241058260900
 CanvasRenderer:
@@ -12070,7 +12149,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 253, y: 263}
+  m_SizeDelta: {x: 225, y: 225}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &1202701824086431914
 CanvasRenderer:
@@ -12230,19 +12309,7 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 1431976840260383037}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 9022934916400931390}
-        m_TargetAssemblyTypeName: 
-        m_MethodName: 
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: 
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
+      m_Calls: []
 --- !u!1 &3152238078623879826
 GameObject:
   m_ObjectHideFlags: 0
@@ -12648,7 +12715,7 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
   m_AnchoredPosition: {x: 732.25, y: -837.9}
-  m_SizeDelta: {x: 285, y: 293}
+  m_SizeDelta: {x: 260.9, y: 257}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &7224863152266337520
 CanvasRenderer:
@@ -12704,6 +12771,7 @@ MonoBehaviour:
   BG: {fileID: 1268725082006243427}
   button: {fileID: 7908157406091471302}
   setUp: 0
+  isSelected: 0
 --- !u!114 &7908157406091471302
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -12747,7 +12815,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 1268725082006243427}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 924150229018293130}
+        m_TargetAssemblyTypeName: SlotItem, Assembly-CSharp
+        m_MethodName: OnClickSlot
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!1 &3346316486902307539
 GameObject:
   m_ObjectHideFlags: 0
@@ -13307,7 +13387,7 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
   m_AnchoredPosition: {x: 130.45, y: -837.9}
-  m_SizeDelta: {x: 285, y: 293}
+  m_SizeDelta: {x: 260.9, y: 257}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &5951168168854288696
 CanvasRenderer:
@@ -13363,6 +13443,7 @@ MonoBehaviour:
   BG: {fileID: 6399989410623201827}
   button: {fileID: 935124252043863307}
   setUp: 0
+  isSelected: 0
 --- !u!114 &935124252043863307
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -13406,7 +13487,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 6399989410623201827}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 4492449571738927071}
+        m_TargetAssemblyTypeName: SlotItem, Assembly-CSharp
+        m_MethodName: OnClickSlot
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!1 &3480179536448228022
 GameObject:
   m_ObjectHideFlags: 0
@@ -14973,7 +15066,7 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
   m_AnchoredPosition: {x: 757.18005, y: -107.5}
-  m_SizeDelta: {x: 231, y: 234}
+  m_SizeDelta: {x: 200, y: 215}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &4073224078989024120
 CanvasRenderer:
@@ -15029,6 +15122,7 @@ MonoBehaviour:
   BG: {fileID: 4263645371458557106}
   button: {fileID: 7666124842765263127}
   setUp: 0
+  isSelected: 0
 --- !u!114 &7666124842765263127
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -15072,7 +15166,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 4263645371458557106}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 3022712448872887336}
+        m_TargetAssemblyTypeName: SlotItem, Assembly-CSharp
+        m_MethodName: OnClickSlot
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!1 &3808594600520898620
 GameObject:
   m_ObjectHideFlags: 0
@@ -15111,7 +15217,7 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
   m_AnchoredPosition: {x: 732.25, y: -1192.6}
-  m_SizeDelta: {x: 285, y: 293}
+  m_SizeDelta: {x: 260.9, y: 257}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &1879395689167231533
 CanvasRenderer:
@@ -15167,6 +15273,7 @@ MonoBehaviour:
   BG: {fileID: 5492968828650561555}
   button: {fileID: 2132377318066393158}
   setUp: 0
+  isSelected: 0
 --- !u!114 &2132377318066393158
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -15210,7 +15317,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 5492968828650561555}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 5731012583153379770}
+        m_TargetAssemblyTypeName: SlotItem, Assembly-CSharp
+        m_MethodName: OnClickSlot
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!1 &3812273370572590209
 GameObject:
   m_ObjectHideFlags: 0
@@ -15324,7 +15443,7 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
   m_AnchoredPosition: {x: 1033.1499, y: -128.5}
-  m_SizeDelta: {x: 285, y: 293}
+  m_SizeDelta: {x: 260.9, y: 257}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &7556340425405274566
 CanvasRenderer:
@@ -15380,6 +15499,7 @@ MonoBehaviour:
   BG: {fileID: 5033406806104386701}
   button: {fileID: 3627673127680758143}
   setUp: 0
+  isSelected: 0
 --- !u!114 &3627673127680758143
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -15423,7 +15543,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 5033406806104386701}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 7721214604462988749}
+        m_TargetAssemblyTypeName: SlotItem, Assembly-CSharp
+        m_MethodName: OnClickSlot
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!1 &3851107415050583401
 GameObject:
   m_ObjectHideFlags: 0
@@ -15462,7 +15594,7 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
   m_AnchoredPosition: {x: 431.34998, y: -837.9}
-  m_SizeDelta: {x: 285, y: 293}
+  m_SizeDelta: {x: 260.9, y: 257}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &4777891096407132854
 CanvasRenderer:
@@ -15518,6 +15650,7 @@ MonoBehaviour:
   BG: {fileID: 774010788951978459}
   button: {fileID: 8648465163923648588}
   setUp: 0
+  isSelected: 0
 --- !u!114 &8648465163923648588
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -15561,7 +15694,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 774010788951978459}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 2226904547340183667}
+        m_TargetAssemblyTypeName: SlotItem, Assembly-CSharp
+        m_MethodName: OnClickSlot
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!1 &3880817444984368570
 GameObject:
   m_ObjectHideFlags: 0
@@ -15598,7 +15743,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 0.5, y: -23}
-  m_SizeDelta: {x: 199, y: 204}
+  m_SizeDelta: {x: 175, y: 175}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &7576582353280896609
 CanvasRenderer:
@@ -17630,7 +17775,7 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
   m_AnchoredPosition: {x: 1033.1499, y: -483.2}
-  m_SizeDelta: {x: 285, y: 293}
+  m_SizeDelta: {x: 260.9, y: 257}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &1790036984988514108
 CanvasRenderer:
@@ -17686,6 +17831,7 @@ MonoBehaviour:
   BG: {fileID: 8745648425048777172}
   button: {fileID: 6722553121406793230}
   setUp: 0
+  isSelected: 0
 --- !u!114 &6722553121406793230
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -17729,7 +17875,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 8745648425048777172}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 6548732595475950894}
+        m_TargetAssemblyTypeName: SlotItem, Assembly-CSharp
+        m_MethodName: OnClickSlot
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!1 &4503687974892258313
 GameObject:
   m_ObjectHideFlags: 0
@@ -19447,7 +19605,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 253, y: 263}
+  m_SizeDelta: {x: 225, y: 225}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &3983872202076117029
 CanvasRenderer:
@@ -20833,7 +20991,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 253, y: 263}
+  m_SizeDelta: {x: 225, y: 225}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &602645360895474520
 CanvasRenderer:
@@ -20911,7 +21069,7 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
   m_AnchoredPosition: {x: 538.12, y: -107.5}
-  m_SizeDelta: {x: 231, y: 234}
+  m_SizeDelta: {x: 200, y: 215}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &7706131993111618634
 CanvasRenderer:
@@ -20967,6 +21125,7 @@ MonoBehaviour:
   BG: {fileID: 3181749393148963153}
   button: {fileID: 6735751940560938924}
   setUp: 0
+  isSelected: 0
 --- !u!114 &6735751940560938924
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -21010,7 +21169,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 3181749393148963153}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 4688955133551095045}
+        m_TargetAssemblyTypeName: SlotItem, Assembly-CSharp
+        m_MethodName: OnClickSlot
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!1 &5167888838272344623
 GameObject:
   m_ObjectHideFlags: 0
@@ -21047,7 +21218,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 0, y: -18}
-  m_SizeDelta: {x: 199, y: 204}
+  m_SizeDelta: {x: 175, y: 175}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &1411827181802202512
 CanvasRenderer:
@@ -22320,7 +22491,7 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
   m_AnchoredPosition: {x: 431.34998, y: -128.5}
-  m_SizeDelta: {x: 285, y: 293}
+  m_SizeDelta: {x: 260.9, y: 257}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &4378056495583801261
 CanvasRenderer:
@@ -22376,6 +22547,7 @@ MonoBehaviour:
   BG: {fileID: 3459416045701486919}
   button: {fileID: 4559303741510879446}
   setUp: 0
+  isSelected: 0
 --- !u!114 &4559303741510879446
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -22419,7 +22591,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 3459416045701486919}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 2736306351761372020}
+        m_TargetAssemblyTypeName: SlotItem, Assembly-CSharp
+        m_MethodName: OnClickSlot
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!1 &5655577649350029390
 GameObject:
   m_ObjectHideFlags: 0
@@ -22546,7 +22730,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 253, y: 263}
+  m_SizeDelta: {x: 225, y: 225}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &4780617220092211401
 CanvasRenderer:
@@ -22622,7 +22806,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 253, y: 263}
+  m_SizeDelta: {x: 225, y: 225}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &7682196170976782071
 CanvasRenderer:
@@ -23364,7 +23548,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 253, y: 263}
+  m_SizeDelta: {x: 225, y: 225}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &449239890098378813
 CanvasRenderer:
@@ -23732,7 +23916,7 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
   m_AnchoredPosition: {x: 319.06, y: -107.5}
-  m_SizeDelta: {x: 231, y: 234}
+  m_SizeDelta: {x: 200, y: 215}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &626115836517228555
 CanvasRenderer:
@@ -23788,6 +23972,7 @@ MonoBehaviour:
   BG: {fileID: 4608793198356420744}
   button: {fileID: 2351828209867145935}
   setUp: 0
+  isSelected: 0
 --- !u!114 &2351828209867145935
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -23831,7 +24016,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 4608793198356420744}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 6680697831638115245}
+        m_TargetAssemblyTypeName: SlotItem, Assembly-CSharp
+        m_MethodName: OnClickSlot
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!1 &5904912158443567103
 GameObject:
   m_ObjectHideFlags: 0
@@ -24708,6 +24905,7 @@ GameObject:
   - component: {fileID: 2844238337706017737}
   - component: {fileID: 8931773434259648921}
   - component: {fileID: 5356207200530930970}
+  - component: {fileID: 2925495506042435976}
   m_Layer: 5
   m_Name: Image (2)
   m_TagString: Untagged
@@ -24772,6 +24970,25 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
+--- !u!114 &2925495506042435976
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6128901734366219065}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9ac59000a70229c43af95cdb47ee0fb1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ScalePingPong
+  speed: 2
+  scaleAmount: 0.1
+  enableBlink: 1
+  blinkSpeed: 3.5
+  minAlpha: 0.35
+  maxAlpha: 1
+  useUnscaledTime: 1
 --- !u!1 &6183878939264842107
 GameObject:
   m_ObjectHideFlags: 0
@@ -25924,7 +26141,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 199, y: 204}
+  m_SizeDelta: {x: 175, y: 175}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &4789463318302723098
 CanvasRenderer:
@@ -30164,7 +30381,7 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
   m_AnchoredPosition: {x: 732.25, y: -128.5}
-  m_SizeDelta: {x: 285, y: 293}
+  m_SizeDelta: {x: 260.9, y: 257}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &4287381047616335161
 CanvasRenderer:
@@ -30220,6 +30437,7 @@ MonoBehaviour:
   BG: {fileID: 7871665355303514970}
   button: {fileID: 2534610611217436272}
   setUp: 0
+  isSelected: 0
 --- !u!114 &2534610611217436272
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -30263,7 +30481,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 7871665355303514970}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 618578263014184361}
+        m_TargetAssemblyTypeName: SlotItem, Assembly-CSharp
+        m_MethodName: OnClickSlot
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!1 &7479895841087917812
 GameObject:
   m_ObjectHideFlags: 0
@@ -30575,6 +30805,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   rotationSpeed: 35
   invertRotation: 1
+  enableBlink: 1
+  blinkSpeed: 3.5
+  minAlpha: 0.35
+  maxAlpha: 1
 --- !u!1 &7503289163916853267
 GameObject:
   m_ObjectHideFlags: 0
@@ -30902,7 +31136,7 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
   m_AnchoredPosition: {x: 431.34998, y: -1192.6}
-  m_SizeDelta: {x: 285, y: 293}
+  m_SizeDelta: {x: 260.9, y: 257}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &8256292064582559782
 CanvasRenderer:
@@ -30958,6 +31192,7 @@ MonoBehaviour:
   BG: {fileID: 4980786392171815210}
   button: {fileID: 7166961834454015461}
   setUp: 0
+  isSelected: 0
 --- !u!114 &7166961834454015461
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -31001,7 +31236,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 4980786392171815210}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 4947324161394523511}
+        m_TargetAssemblyTypeName: SlotItem, Assembly-CSharp
+        m_MethodName: OnClickSlot
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!1 &7640700944473627777
 GameObject:
   m_ObjectHideFlags: 0
@@ -31633,7 +31880,7 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
   m_AnchoredPosition: {x: 1033.1499, y: -837.9}
-  m_SizeDelta: {x: 285, y: 293}
+  m_SizeDelta: {x: 260.9, y: 257}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &8329830059049583517
 CanvasRenderer:
@@ -31689,6 +31936,7 @@ MonoBehaviour:
   BG: {fileID: 7083907060449797625}
   button: {fileID: 6029076399768297643}
   setUp: 0
+  isSelected: 0
 --- !u!114 &6029076399768297643
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -31732,7 +31980,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 7083907060449797625}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 5213339572649458501}
+        m_TargetAssemblyTypeName: SlotItem, Assembly-CSharp
+        m_MethodName: OnClickSlot
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!1 &7766524791941131078
 GameObject:
   m_ObjectHideFlags: 0
@@ -32340,7 +32600,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 253, y: 263}
+  m_SizeDelta: {x: 225, y: 225}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &5653713004751485492
 CanvasRenderer:
@@ -32554,7 +32814,7 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
   m_AnchoredPosition: {x: 130.45, y: -483.2}
-  m_SizeDelta: {x: 285, y: 293}
+  m_SizeDelta: {x: 260.9, y: 257}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &7363654633164021865
 CanvasRenderer:
@@ -32610,6 +32870,7 @@ MonoBehaviour:
   BG: {fileID: 1713078345008045306}
   button: {fileID: 2533107509525120713}
   setUp: 0
+  isSelected: 0
 --- !u!114 &2533107509525120713
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -32653,7 +32914,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 1713078345008045306}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 6010564400188704662}
+        m_TargetAssemblyTypeName: SlotItem, Assembly-CSharp
+        m_MethodName: OnClickSlot
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!1 &7904296404336170632
 GameObject:
   m_ObjectHideFlags: 0
@@ -32692,7 +32965,7 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
   m_AnchoredPosition: {x: 130.45, y: -1547.3}
-  m_SizeDelta: {x: 285, y: 293}
+  m_SizeDelta: {x: 260.9, y: 257}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &7195679685808211177
 CanvasRenderer:
@@ -32748,6 +33021,7 @@ MonoBehaviour:
   BG: {fileID: 4493801016981228317}
   button: {fileID: 1291798192095571679}
   setUp: 0
+  isSelected: 0
 --- !u!114 &1291798192095571679
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -32791,7 +33065,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 4493801016981228317}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 4516692954473443327}
+        m_TargetAssemblyTypeName: SlotItem, Assembly-CSharp
+        m_MethodName: OnClickSlot
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!1 &7934721437991074264
 GameObject:
   m_ObjectHideFlags: 0
@@ -33408,7 +33694,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 253, y: 263}
+  m_SizeDelta: {x: 225, y: 225}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &2043000313567153813
 CanvasRenderer:
@@ -33634,7 +33920,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 253, y: 263}
+  m_SizeDelta: {x: 225, y: 225}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &4914887381572869598
 CanvasRenderer:
@@ -34061,7 +34347,7 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
   m_AnchoredPosition: {x: 976.24005, y: -107.5}
-  m_SizeDelta: {x: 231, y: 234}
+  m_SizeDelta: {x: 200, y: 215}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &4475459541366860334
 CanvasRenderer:
@@ -34117,6 +34403,7 @@ MonoBehaviour:
   BG: {fileID: 8558317651905705985}
   button: {fileID: 4069942361329187709}
   setUp: 0
+  isSelected: 0
 --- !u!114 &4069942361329187709
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -34160,7 +34447,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 8558317651905705985}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 2503069882676326952}
+        m_TargetAssemblyTypeName: SlotItem, Assembly-CSharp
+        m_MethodName: OnClickSlot
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!1 &8382436855823142485
 GameObject:
   m_ObjectHideFlags: 0
@@ -34684,7 +34983,7 @@ MonoBehaviour:
     m_HighlightedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
     m_PressedColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 1}
     m_SelectedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
-    m_DisabledColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 0.5019608}
+    m_DisabledColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 1}
     m_ColorMultiplier: 1
     m_FadeDuration: 0.1
   m_SpriteState:
@@ -36335,7 +36634,7 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
   m_AnchoredPosition: {x: 130.45, y: -1192.6}
-  m_SizeDelta: {x: 285, y: 293}
+  m_SizeDelta: {x: 260.9, y: 257}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &7725328739768852592
 CanvasRenderer:
@@ -36391,6 +36690,7 @@ MonoBehaviour:
   BG: {fileID: 7473720064182937717}
   button: {fileID: 3463121588822125064}
   setUp: 0
+  isSelected: 0
 --- !u!114 &3463121588822125064
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -36434,7 +36734,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 7473720064182937717}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 5523877562776204005}
+        m_TargetAssemblyTypeName: SlotItem, Assembly-CSharp
+        m_MethodName: OnClickSlot
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!1 &9006664229472422422
 GameObject:
   m_ObjectHideFlags: 0
@@ -37518,7 +37830,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 253, y: 263}
+  m_SizeDelta: {x: 225, y: 225}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &1888176828120334695
 CanvasRenderer:
