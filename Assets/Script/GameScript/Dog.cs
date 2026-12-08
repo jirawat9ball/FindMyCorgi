@@ -240,6 +240,10 @@ public class Dog : Interaction
             if (currentState == DogState.Visible || currentState == DogState.Hint)
             {
                 // เพิ่งหาเจอครั้งแรก
+                if (realDog && SoundManager.Instance != null)
+                {
+                    SoundManager.Instance.PlayOnClickRealDogSound();
+                }
                 sceneHandle.AddFoundDog(this);
                 ChangeState(DogState.Found); // เปลี่ยนสถานะเป็นหาเจอแล้ว
                 onComplete?.Invoke();

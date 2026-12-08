@@ -2803,7 +2803,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::SceneHandle
   FoundDogColor: {r: 0.8392157, g: 0.50980395, b: 0.4392157, a: 1}
   FoundSpecialDogColor: {r: 1, g: 0, b: 0.80784315, a: 1}
-  HintDogColor: {r: 0, g: 0.56078434, b: 1, a: 1}
+  HintDogColor: {r: 0.3647059, g: 0.9843137, b: 0.65882355, a: 1}
   ToggleRangeZoom: 12
   maxZoom: 14
   panType: 3
@@ -10665,7 +10665,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   FoundDogColor: {r: 0.83921576, g: 0.50980395, b: 0.43921572, a: 1}
   FoundSpecialDogColor: {r: 1, g: 0, b: 0.80784315, a: 1}
-  HintDogColor: {r: 0, g: 0.5608423, b: 1, a: 1}
+  HintDogColor: {r: 0.3647059, g: 0.9843137, b: 0.65882355, a: 1}
   ToggleRangeZoom: 12
   maxZoom: 14
   panType: 3
@@ -14040,7 +14040,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   FoundDogColor: {r: 0.83921576, g: 0.50980395, b: 0.43921572, a: 1}
   FoundSpecialDogColor: {r: 1, g: 0, b: 0.80784315, a: 1}
-  HintDogColor: {r: 0, g: 0.5608423, b: 1, a: 1}
+  HintDogColor: {r: 0.3647059, g: 0.9843137, b: 0.65882355, a: 1}
   ToggleRangeZoom: 10
   maxZoom: 14
   panType: 2
@@ -16656,7 +16656,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::SceneHandle
   FoundDogColor: {r: 0.8392157, g: 0.50980395, b: 0.4392157, a: 1}
   FoundSpecialDogColor: {r: 1, g: 0, b: 0.80784315, a: 1}
-  HintDogColor: {r: 0, g: 0.56078434, b: 1, a: 1}
+  HintDogColor: {r: 0.3647059, g: 0.9843137, b: 0.65882355, a: 1}
   ToggleRangeZoom: 12
   maxZoom: 14
   panType: 2
@@ -18825,7 +18825,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   FoundDogColor: {r: 0.83921576, g: 0.50980395, b: 0.43921572, a: 1}
   FoundSpecialDogColor: {r: 1, g: 0, b: 0.80784315, a: 1}
-  HintDogColor: {r: 0, g: 0.5608423, b: 1, a: 1}
+  HintDogColor: {r: 0.3647059, g: 0.9843137, b: 0.65882355, a: 1}
   ToggleRangeZoom: 12
   maxZoom: 14
   panType: 2
@@ -19136,7 +19136,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   FoundDogColor: {r: 0.48867923, g: 0.87458163, b: 1, a: 1}
   FoundSpecialDogColor: {r: 1, g: 0.17254902, b: 0.8392157, a: 1}
-  HintDogColor: {r: 0, g: 0.5608423, b: 1, a: 1}
+  HintDogColor: {r: 0.3647059, g: 0.9843137, b: 0.65882355, a: 1}
   ToggleRangeZoom: 12
   maxZoom: 13
   panType: 3
@@ -21638,7 +21638,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::SceneHandle
   FoundDogColor: {r: 0.8392157, g: 0.50980395, b: 0.4392157, a: 1}
   FoundSpecialDogColor: {r: 1, g: 0.17254902, b: 0.8392157, a: 1}
-  HintDogColor: {r: 0, g: 0.56078434, b: 1, a: 1}
+  HintDogColor: {r: 0.3647059, g: 0.9843137, b: 0.65882355, a: 1}
   ToggleRangeZoom: 12
   maxZoom: 14
   panType: 2
