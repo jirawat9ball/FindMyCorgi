@@ -5164,6 +5164,10 @@ PrefabInstance:
       propertyPath: m_Camera
       value: 
       objectReference: {fileID: 6278832005617823847}
+    - target: {fileID: 2925495506042435976, guid: 1907deb93035f9e4a871109eb1bffb05, type: 3}
+      propertyPath: maxAlpha
+      value: 0.8
+      objectReference: {fileID: 0}
     - target: {fileID: 4814752964680184468, guid: 1907deb93035f9e4a871109eb1bffb05, type: 3}
       propertyPath: cameraPan
       value: 
