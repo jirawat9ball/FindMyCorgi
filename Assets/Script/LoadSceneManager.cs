@@ -94,6 +94,7 @@ public class LoadSceneManager : MonoBehaviour
 
     public void UnloadCurrentScene(System.Action onComplete = null)
     {
+        if (!isReady) return;
         StartCoroutine(UnloadSequen(onComplete));
     }
 
